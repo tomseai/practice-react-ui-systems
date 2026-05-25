@@ -1,0 +1,96 @@
+import Link from "next/link"
+import { ArrowRight, Boxes, FlaskConical, MousePointerClick } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { MswStatus } from "./_components/msw-status"
+
+const sections = [
+  {
+    href: "/gallery/buttons",
+    title: "Buttons",
+    description: "Button variants, icon buttons, loading width, and focus rings.",
+    icon: MousePointerClick,
+    status: "Ready",
+  },
+  {
+    href: "/gallery/forms",
+    title: "Forms",
+    description: "Overlay-free form controls before composite fields arrive.",
+    icon: FlaskConical,
+    status: "Shell",
+  },
+]
+
+export default function GalleryPage() {
+  return (
+    <main className="min-h-dvh bg-background text-foreground">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-8 sm:px-8 lg:px-10">
+        <header className="flex flex-col gap-4 border-b pb-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-md border bg-muted px-2.5 py-1 text-sm text-muted-foreground">
+              <Boxes className="size-4" aria-hidden="true" />
+              <span>Gallery</span>
+            </div>
+            <div className="space-y-2">
+              <h1 className="text-3xl font-semibold sm:text-4xl">
+                React UI Bug Gym
+              </h1>
+              <p className="max-w-2xl text-base leading-7 text-muted-foreground">
+                Isolated UI scenarios for interaction correctness, accessibility,
+                and async edge cases.
+              </p>
+            </div>
+          </div>
+          <Button asChild>
+            <Link href="/gallery/buttons">
+              Open buttons
+              <ArrowRight data-icon="inline-end" aria-hidden="true" />
+            </Link>
+          </Button>
+        </header>
+
+        <MswStatus />
+
+        <section aria-labelledby="gallery-sections" className="space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <h2 id="gallery-sections" className="text-lg font-semibold">
+              Component stories
+            </h2>
+            <p className="text-sm text-muted-foreground">Phase 0 shell</p>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            {sections.map((section) => {
+              const Icon = section.icon
+
+              return (
+                <Link
+                  key={section.href}
+                  href={section.href}
+                  className="group rounded-lg border bg-card p-4 text-card-foreground outline-none transition-colors hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex min-w-0 gap-3">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                        <Icon className="size-4" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 space-y-1">
+                        <span className="block font-medium">{section.title}</span>
+                        <span className="block text-sm leading-6 text-muted-foreground">
+                          {section.description}
+                        </span>
+                      </span>
+                    </div>
+                    <span className="shrink-0 rounded-md border px-2 py-1 text-xs text-muted-foreground">
+                      {section.status}
+                    </span>
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+      </div>
+    </main>
+  )
+}

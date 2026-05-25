@@ -1,0 +1,18 @@
+import { expect, test } from "@playwright/test"
+
+test("gallery shell links to the first primitive story", async ({ page }) => {
+  await page.goto("/gallery")
+
+  await expect(
+    page.getByRole("heading", { name: "React UI Bug Gym" })
+  ).toBeVisible()
+  await expect(page.getByRole("status")).toContainText("MSW ready")
+
+  await page.getByRole("link", { name: /Open buttons/ }).click()
+
+  await expect(page).toHaveURL(/\/gallery\/buttons$/)
+  await expect(page.getByRole("heading", { name: "Buttons" })).toBeVisible()
+  await expect(
+    page.getByRole("button", { name: "Save", exact: true })
+  ).toBeVisible()
+})

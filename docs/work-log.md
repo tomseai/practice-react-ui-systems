@@ -1,6 +1,6 @@
 # Work log - index
 
-**Current state (2026-05-25):** Phase 0 is in progress. The Next.js app was scaffolded under `tickets/` with Next.js 16.2.6, React 19.2.4, TypeScript, Tailwind v4, and `pnpm@11.3.0`. pnpm build scripts for `sharp` and `unrs-resolver` were approved, and `pnpm run build` passes. Root project guidance files now mirror the performance project shape. **Next:** continue Phase 0 with shadcn/ui, Playwright, axe, MSW, and the first `/gallery` shell.
+**Current state (2026-05-25):** Phase 0 core setup is complete. The Next.js app lives under `tickets/` with `pnpm@11.3.0`, shadcn/Radix initialized, a `/gallery` shell, `/gallery/buttons`, `/gallery/forms`, MSW browser worker integration, and Playwright + axe tests. `pnpm run build` passes. `pnpm run test:e2e` runs a gallery smoke test plus a serious/critical axe scan and exits cleanly through a small Windows-safe runner. **Next:** inspect the working `/gallery` route in-browser, then check in before moving to Phase A.
 
 Each entry points to a detail file under `logs/`. Index stays lightweight.
 
@@ -11,8 +11,4 @@ After each commit, update the **Current state** line above + the relevant index 
 
 - [bootstrap](logs/phase-0-bootstrap.md) - **done** - 2026-05-25
 - [repo-guidance](logs/phase-0-repo-guidance.md) - **done** - 2026-05-25
-- shadcn/ui - **planned**
-- Playwright + axe - **planned**
-- MSW dev integration - **planned**
-- `/gallery` shell - **planned**
-
+- [gallery-test-setup](logs/phase-0-gallery-test-setup.md) - **done** - 2026-05-25
