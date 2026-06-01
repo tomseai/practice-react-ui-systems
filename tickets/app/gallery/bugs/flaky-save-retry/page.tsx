@@ -41,7 +41,7 @@ export default function FlakySaveRetryPage() {
     }
   }
 
-  const isSubmitting = status === "saving" || status === "failed"
+  const isSubmitting = status === "saving"
 
   return (
     <main className="min-h-dvh bg-background text-foreground">

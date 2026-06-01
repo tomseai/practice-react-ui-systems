@@ -36,7 +36,7 @@ Live before/after: a "Guard against double submit" toggle lets you witness the b
 - Drill fixed after user diagnosis: `validation-error-layout-shift` reserves error-message space before submit, so validation feedback does not push the action row. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `server-validation-focus` applies RHF `setError(..., { shouldFocus: true })` only to the first server-returned field error, so the first rejected field receives focus. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `conditional-field-tab-order` keeps the conditional field before the action row in DOM order and removes CSS `order-*`, so the next Tab stop matches the visual form flow. The catalog entry now includes the user's prevention wording.
-- Drill prepared: `flaky-save-retry` is intentionally broken and has a failing Playwright test. It demonstrates a temporary failed mutation that does not leave the user with a usable retry path and should stop for user diagnosis before fixing it.
+- Drill fixed after user diagnosis: `flaky-save-retry` disables Save only while `status === "saving"`, not after a recoverable `failed` result, so the user keeps a visible retry path with the same form data. The catalog entry now includes the user's prevention wording.
 - Remaining Phase B primitives not yet built as gallery stories with states: Toggle, ToggleGroup, Switch, Checkbox/Radio as `components/ui` primitives (currently native in the showcase).
 - Remaining katas: none currently queued for Phase B async/form failure drills.
 - Decide whether to migrate per-bug repros to the planned `gallery/bugs/[slug]` dynamic route once a second kata lands.

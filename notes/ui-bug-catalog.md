@@ -36,6 +36,19 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 **Repro:** `/gallery/bugs/double-submit-slow-save`
 **Test:** `tests/playwright/double-submit-slow-save.spec.ts`
 
+### Flaky save leaves no retry path
+
+**Symptom:** A temporary save failure shows an error message, but the Save button stays disabled, so the user cannot retry without leaving or refreshing the page.
+
+**Root cause:** The disabled state treated `failed` as if it were still submitting: `isSubmitting = status === "saving" || status === "failed"`. A failed mutation is a recoverable result state, not an in-flight state.
+
+**Fix:** Disable the submit button only while the request is actually in flight: `isSubmitting = status === "saving"`. After failure, keep the error visible but re-enable Save so the same form data can be submitted again.
+
+**Prevention:** Keep transient in-flight state separate from recoverable failure state. Failed saves should preserve the user's input and leave a visible, enabled retry path.
+
+**Repro:** `/gallery/bugs/flaky-save-retry`
+**Test:** `tests/playwright/flaky-save-retry.spec.ts`
+
 ---
 
 ## Layout
