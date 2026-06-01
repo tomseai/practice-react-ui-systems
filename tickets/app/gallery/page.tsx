@@ -34,6 +34,12 @@ const bugKatas = [
     description: "A longer loading label pushes adjacent actions.",
     category: "Layout",
   },
+  {
+    href: "/gallery/bugs/validation-error-layout-shift",
+    title: "Validation error layout shift",
+    description: "A newly inserted field error pushes form actions down.",
+    category: "Layout",
+  },
 ]
 
 export default function GalleryPage() {
