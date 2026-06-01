@@ -44,11 +44,7 @@ export default function DialogFocusReturnPage() {
               <DialogTrigger asChild>
                 <Button>Open settings</Button>
               </DialogTrigger>
-              <DialogContent
-                onCloseAutoFocus={(event) => {
-                  event.preventDefault()
-                }}
-              >
+              <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Ticket settings</DialogTitle>
                   <DialogDescription>

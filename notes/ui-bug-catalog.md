@@ -108,3 +108,20 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/conditional-field-tab-order`
 **Test:** `tests/playwright/conditional-field-tab-order.spec.ts`
+
+---
+
+## Overlays
+
+### Dialog does not return focus to trigger
+
+**Symptom:** After opening a modal dialog from a button and closing it with Escape, keyboard focus does not return to the button that opened the dialog.
+
+**Root cause:** The dialog content handled `onCloseAutoFocus` and called `event.preventDefault()`, which cancelled Radix Dialog's default focus restoration to the trigger.
+
+**Fix:** Remove the `onCloseAutoFocus` override and let Radix restore focus to `DialogTrigger` by default.
+
+**Prevention:** Preserve Radix Dialog's default close autofocus unless there is a deliberate alternate focus target. If `onCloseAutoFocus` calls `preventDefault()`, the code must explicitly move focus to a stable replacement element.
+
+**Repro:** `/gallery/bugs/dialog-focus-return`
+**Test:** `tests/playwright/dialog-focus-return.spec.ts`

@@ -1,6 +1,6 @@
 # Work log - index
 
-**Current state (2026-06-01):** Phase 0 and Phase A complete. Phase B is effectively complete for simple forms: react-hook-form + Zod, `components/ui` form primitives (input/textarea/label/checkbox/radio-group/switch/toggle/toggle-group), MSW save scenarios, editable console form, overlay-free forms gallery, and the simple-form bug drills are all landed and cataloged. Phase C has started with a Radix-backed `Dialog` wrapper and `/gallery/dialogs` story covering keyboard open, initial focus, Escape close, focus return, and axe scanning. A **dialog focus return** drill is prepared intentionally broken with a failing Playwright test. **Next:** user diagnosis for the dialog focus-return kata before any fix.
+**Current state (2026-06-01):** Phase 0 and Phase A complete. Phase B is effectively complete for simple forms: react-hook-form + Zod, `components/ui` form primitives (input/textarea/label/checkbox/radio-group/switch/toggle/toggle-group), MSW save scenarios, editable console form, overlay-free forms gallery, and the simple-form bug drills are all landed and cataloged. Phase C has started with a Radix-backed `Dialog` wrapper and `/gallery/dialogs` story covering keyboard open, initial focus, Escape close, focus return, and axe scanning. The **dialog focus return** drill was diagnosed by the user, fixed, and recorded in the catalog with the user's prevention wording. **Next:** continue Phase C with the next overlay primitive or Drill Mode kata.
 
 Each entry points to a detail file under `logs/`. Index stays lightweight.
 
