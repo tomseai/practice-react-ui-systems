@@ -52,3 +52,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/loading-button-width-shift`
 **Test:** `tests/playwright/loading-button-width-shift.spec.ts`
+
+### Validation error layout shift
+
+**Symptom:** Submitting an invalid form inserts an error message below the field and pushes the action row down.
+
+**Root cause:** The error element is only mounted after submit, so the field group gains height after validation feedback appears.
+
+**Fix:** Reserve the error row before submit with a stable minimum height. Keep it empty and hidden from assistive tech until validation fails, then populate it and expose it as an alert.
+
+**Prevention:** Reserve space for validation messages up front so showing an error does not change the form layout or move nearby actions.
+
+**Repro:** `/gallery/bugs/validation-error-layout-shift`
+**Test:** `tests/playwright/validation-error-layout-shift.spec.ts`
