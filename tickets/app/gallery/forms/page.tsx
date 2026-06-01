@@ -1,10 +1,23 @@
 import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
+import {
+  ArrowLeft,
+  Bell,
+  Bold,
+  Italic,
+  Mail,
+  MessageCircle,
+  Phone,
+} from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
+import { Toggle } from "@/components/ui/toggle"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 export default function FormsPage() {
   return (
@@ -19,8 +32,8 @@ export default function FormsPage() {
           </Button>
           <h1 className="text-3xl font-semibold">Forms</h1>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-            Overlay-free form controls — the Phase B baseline before composite
-            fields arrive. Native controls are used on purpose.
+            Overlay-free form controls - the Phase B baseline before composite
+            fields arrive.
           </p>
         </header>
 
@@ -51,14 +64,14 @@ export default function FormsPage() {
             </div>
             <div className="grid gap-2">
               <Label htmlFor="story-textarea">Textarea</Label>
-              <Textarea id="story-textarea" placeholder="Notes…" rows={3} />
+              <Textarea id="story-textarea" placeholder="Notes..." rows={3} />
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="native-controls" className="space-y-4">
-          <h2 id="native-controls" className="text-lg font-semibold">
-            Native controls
+        <section aria-labelledby="choice-controls" className="space-y-4">
+          <h2 id="choice-controls" className="text-lg font-semibold">
+            Choice controls
           </h2>
           <div className="grid gap-5 rounded-lg border bg-card p-4 sm:grid-cols-2">
             <div className="grid gap-2">
@@ -76,24 +89,109 @@ export default function FormsPage() {
 
             <fieldset className="grid gap-2">
               <legend className="text-sm font-medium">Channel</legend>
-              {["Email", "Chat", "Phone"].map((channel) => (
-                <Label key={channel} className="w-fit font-normal">
-                  <input
-                    type="radio"
-                    name="story-channel"
-                    value={channel}
-                    defaultChecked={channel === "Email"}
-                    className="size-4 accent-primary"
-                  />
-                  {channel}
-                </Label>
-              ))}
+              <RadioGroup defaultValue="email" aria-label="Channel">
+                <div className="flex items-center gap-2">
+                  <RadioGroupItem id="story-channel-email" value="email" />
+                  <Label htmlFor="story-channel-email" className="font-normal">
+                    <Mail
+                      className="size-4 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    Email
+                  </Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <RadioGroupItem id="story-channel-chat" value="chat" />
+                  <Label htmlFor="story-channel-chat" className="font-normal">
+                    <MessageCircle
+                      className="size-4 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    Chat
+                  </Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <RadioGroupItem id="story-channel-phone" value="phone" />
+                  <Label htmlFor="story-channel-phone" className="font-normal">
+                    <Phone
+                      className="size-4 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    Phone
+                  </Label>
+                </div>
+              </RadioGroup>
             </fieldset>
 
-            <Label className="w-fit font-normal">
-              <input type="checkbox" className="size-4 accent-primary" defaultChecked />
-              Email me on reply
-            </Label>
+            <div className="grid gap-3">
+              <div className="flex items-center gap-2">
+                <Checkbox id="story-email-reply" defaultChecked />
+                <Label htmlFor="story-email-reply" className="font-normal">
+                  Email me on reply
+                </Label>
+              </div>
+              <div className="flex items-center gap-2">
+                <Checkbox id="story-invalid-checkbox" aria-invalid="true" />
+                <Label htmlFor="story-invalid-checkbox" className="font-normal">
+                  Needs escalation
+                </Label>
+              </div>
+              <div className="flex items-center gap-2">
+                <Checkbox id="story-disabled-checkbox" disabled />
+                <Label htmlFor="story-disabled-checkbox" className="font-normal">
+                  Locked checkbox
+                </Label>
+              </div>
+            </div>
+
+            <div className="grid gap-3">
+              <div className="flex items-center justify-between gap-4 rounded-md border bg-background p-3">
+                <Label htmlFor="story-notifications" className="font-normal">
+                  <Bell
+                    className="size-4 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  Notifications
+                </Label>
+                <Switch id="story-notifications" defaultChecked />
+              </div>
+              <div className="flex items-center justify-between gap-4 rounded-md border bg-background p-3">
+                <Label htmlFor="story-disabled-switch" className="font-normal">
+                  Disabled switch
+                </Label>
+                <Switch id="story-disabled-switch" disabled />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="toggle-controls" className="space-y-4">
+          <h2 id="toggle-controls" className="text-lg font-semibold">
+            Toggle controls
+          </h2>
+          <div className="grid gap-5 rounded-lg border bg-card p-4 sm:grid-cols-2">
+            <div className="grid gap-2">
+              <span className="text-sm font-medium">Single toggle</span>
+              <Toggle aria-label="Internal note" defaultPressed>
+                Internal note
+              </Toggle>
+            </div>
+
+            <div className="grid gap-2">
+              <span className="text-sm font-medium">Formatting group</span>
+              <ToggleGroup
+                type="multiple"
+                defaultValue={["bold"]}
+                aria-label="Formatting"
+              >
+                <ToggleGroupItem value="bold" aria-label="Bold" size="icon">
+                  <Bold aria-hidden="true" />
+                </ToggleGroupItem>
+                <ToggleGroupItem value="italic" aria-label="Italic" size="icon">
+                  <Italic aria-hidden="true" />
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </div>
           </div>
         </section>
       </div>

@@ -16,3 +16,34 @@ test("gallery shell links to the first primitive story", async ({ page }) => {
     page.getByRole("button", { name: "Save", exact: true })
   ).toBeVisible()
 })
+
+test("forms gallery exposes interactive choice primitives", async ({ page }) => {
+  await page.goto("/gallery/forms")
+
+  await expect(page.getByRole("heading", { name: "Forms" })).toBeVisible()
+
+  const emailReply = page.getByRole("checkbox", {
+    name: "Email me on reply",
+  })
+  await expect(emailReply).toBeChecked()
+  await emailReply.click()
+  await expect(emailReply).not.toBeChecked()
+
+  const chat = page.getByRole("radio", { name: "Chat" })
+  await chat.click()
+  await expect(chat).toBeChecked()
+
+  const notifications = page.getByRole("switch", { name: "Notifications" })
+  await expect(notifications).toBeChecked()
+  await notifications.click()
+  await expect(notifications).not.toBeChecked()
+
+  const internalNote = page.getByRole("button", { name: "Internal note" })
+  await expect(internalNote).toHaveAttribute("aria-pressed", "true")
+  await internalNote.click()
+  await expect(internalNote).toHaveAttribute("aria-pressed", "false")
+
+  const italic = page.getByRole("button", { name: "Italic" })
+  await italic.click()
+  await expect(italic).toHaveAttribute("aria-pressed", "true")
+})
