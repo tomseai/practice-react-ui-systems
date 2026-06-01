@@ -6,6 +6,7 @@ import {
   FlaskConical,
   MousePointerClick,
   PanelsTopLeft,
+  SlidersHorizontal,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -31,6 +32,13 @@ const sections = [
     title: "Dialogs",
     description: "Modal overlays, focus trap, Escape, and focus return.",
     icon: PanelsTopLeft,
+    status: "Started",
+  },
+  {
+    href: "/gallery/popovers",
+    title: "Popovers",
+    description: "Anchored overlays for lightweight contextual controls.",
+    icon: SlidersHorizontal,
     status: "Started",
   },
 ]

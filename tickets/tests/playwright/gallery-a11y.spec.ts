@@ -4,7 +4,12 @@ import { expect, test } from "@playwright/test"
 test("gallery routes have no serious or critical axe findings", async ({
   page,
 }) => {
-  for (const path of ["/gallery", "/gallery/forms", "/gallery/dialogs"]) {
+  for (const path of [
+    "/gallery",
+    "/gallery/forms",
+    "/gallery/dialogs",
+    "/gallery/popovers",
+  ]) {
     await page.goto(path)
 
     if (path === "/gallery") {

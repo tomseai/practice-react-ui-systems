@@ -52,9 +52,11 @@ test("dialog gallery supports keyboard open close and focus return", async ({
   page,
 }) => {
   await page.goto("/gallery/dialogs")
+  await expect(page.getByRole("heading", { name: "Dialogs" })).toBeVisible()
 
   const trigger = page.getByRole("button", { name: "Edit ticket" })
   await trigger.focus()
+  await expect(trigger).toBeFocused()
   await page.keyboard.press("Enter")
 
   const dialog = page.getByRole("dialog", { name: "Edit ticket" })
@@ -63,5 +65,26 @@ test("dialog gallery supports keyboard open close and focus return", async ({
 
   await page.keyboard.press("Escape")
   await expect(dialog).toBeHidden()
+  await expect(trigger).toBeFocused()
+})
+
+test("popover gallery supports keyboard open close and focus return", async ({
+  page,
+}) => {
+  await page.goto("/gallery/popovers")
+  await expect(page.getByRole("heading", { name: "Popovers" })).toBeVisible()
+
+  const trigger = page.getByRole("button", { name: "Filters" })
+  await trigger.focus()
+  await expect(trigger).toBeFocused()
+  await page.keyboard.press("Enter")
+
+  const apply = page.getByRole("button", { name: "Apply filters" })
+  await expect(apply).toBeVisible()
+  await expect(page.getByRole("radio", { name: "All priorities" })).toBeChecked()
+
+  await page.keyboard.press("Escape")
+
+  await expect(apply).toBeHidden()
   await expect(trigger).toBeFocused()
 })
