@@ -40,6 +40,12 @@ const bugKatas = [
     description: "A newly inserted field error pushes form actions down.",
     category: "Layout",
   },
+  {
+    href: "/gallery/bugs/server-validation-focus",
+    title: "Server validation focus",
+    description: "A 422 field error appears without moving focus to the field.",
+    category: "Accessibility",
+  },
 ]
 
 export default function GalleryPage() {
