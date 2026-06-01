@@ -32,6 +32,7 @@ Live before/after: a "Guard against double submit" toggle lets you witness the b
 
 ## Open / next
 
+- Drill prepared: `loading-button-width-shift` is intentionally broken and has a failing Playwright test. Stop for user diagnosis before fixing it.
 - Remaining Phase B primitives not yet built as gallery stories with states: Toggle, ToggleGroup, Switch, Checkbox/Radio as `components/ui` primitives (currently native in the showcase).
 - Remaining katas: loading button width shift, validation error layout shift, first-invalid-field focus, tab order with conditional fields, flaky-save retry, server-validation (the `flaky`/`invalid` MSW scenarios are built but not yet exercised by a kata).
 - Decide whether to migrate per-bug repros to the planned `gallery/bugs/[slug]` dynamic route once a second kata lands.

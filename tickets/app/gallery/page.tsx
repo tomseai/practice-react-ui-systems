@@ -28,6 +28,12 @@ const bugKatas = [
     description: "A 2s save fires twice without an in-flight guard.",
     category: "Async",
   },
+  {
+    href: "/gallery/bugs/loading-button-width-shift",
+    title: "Loading button width shift",
+    description: "A longer loading label pushes adjacent actions.",
+    category: "Layout",
+  },
 ]
 
 export default function GalleryPage() {
