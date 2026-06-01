@@ -1,0 +1,36 @@
+# Phase B — Simple Forms
+
+Status: **in progress** — started 2026-06-01 on branch `phase-b-simple-forms`.
+
+## Scope decision (2026-06-01)
+
+Data layer for Phase B forms = **static ticket data + a client-visible MSW API boundary**, not SQLite/Drizzle yet. Rationale: the Phase B bug-katas (double submit, loading width, validation focus, tab order) need a *request boundary* MSW can slow/fail/reject, not real persistence. Drizzle is deferred to ~Phase E where cross-request persistence and conflict sources actually matter. Keeps to the plan's scope-discipline guardrail.
+
+## What landed
+
+- **Deps:** `react-hook-form@7.77`, `@hookform/resolvers@5.4`, `zod` pinned to `~4.0.17`.
+  - Gotcha: `@hookform/resolvers@5.4.0` (registry latest) is typed against zod **4.0.x** (`_zod.version.minor: 0`). Installing zod 4.4.3 (registry latest) brand-mismatches the `zodResolver` overload and fails `tsc`. Pinned zod to the 4.0.x line → clean types, no casts.
+  - Gotcha: pnpm 11.3.0 ignores the relative `store-dir=.pnpm-store` in `.npmrc` (`pnpm config get store-dir` → `undefined`), defaulting to the drive-root store and erroring with `ERR_PNPM_UNEXPECTED_STORE`. Worked around per-install with `--store-dir "…\tickets\.pnpm-store"`. Committed config still points installs at the drive-root store on a clean machine; revisit (move to `pnpm-workspace.yaml`) if it bites again.
+- **Form primitives** (`components/ui/`): `input.tsx`, `textarea.tsx`, `label.tsx`, matching the existing `button.tsx` conventions (`data-slot`, `cn`, shared focus/`aria-invalid` ring tokens).
+- **MSW save boundary** (`lib/mocks/ticket-save.ts`): `PATCH /api/tickets/:id` with switchable scenarios (`ok` / `slow` / `flaky` / `invalid`) selected via the `x-mock-scenario` header (or `?scenario=`). Implements several of the plan's "First MSW scenarios" behind one endpoint so katas stay deterministic. Wired into `handlers.ts`.
+- **Console (real usage):** `app/console/_components/ticket-edit-form.tsx` — react-hook-form + Zod edit form (subject + summary) with idle/submitting/success/error states, `aria-invalid` + `aria-describedby` wiring, server 422 → field errors, and the correct double-submit guard. Embedded in the ticket detail panel.
+- **Gallery (isolation):** fleshed out `/gallery/forms` with overlay-free controls (text input idle/invalid/disabled, textarea, native select, radio group, checkbox); added a "Bug katas" section to the gallery index.
+
+## First bug kata
+
+**Double submit during a slow save** — `/gallery/bugs/double-submit-slow-save`.
+Live before/after: a "Guard against double submit" toggle lets you witness the bug and the fix. Counters (`fired` / `completed`) make it testable.
+- Test: `tests/playwright/double-submit-slow-save.spec.ts` — one test asserts the guard (disabled + `aria-busy` mid-flight, exactly one request), a sibling test removes the guard and proves a second request fires.
+- Catalog: `notes/ui-bug-catalog.md` → Async → "Double submit during a slow save".
+
+## Verification
+
+- `tsc --noEmit` clean.
+- `eslint` clean (only the pre-existing auto-generated `mockServiceWorker.js` warning).
+- `pnpm test:e2e` — 6/6 pass (2 new + 4 existing console/gallery/axe).
+
+## Open / next
+
+- Remaining Phase B primitives not yet built as gallery stories with states: Toggle, ToggleGroup, Switch, Checkbox/Radio as `components/ui` primitives (currently native in the showcase).
+- Remaining katas: loading button width shift, validation error layout shift, first-invalid-field focus, tab order with conditional fields, flaky-save retry, server-validation (the `flaky`/`invalid` MSW scenarios are built but not yet exercised by a kata).
+- Decide whether to migrate per-bug repros to the planned `gallery/bugs/[slug]` dynamic route once a second kata lands.

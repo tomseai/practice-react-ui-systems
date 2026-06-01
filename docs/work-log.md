@@ -1,6 +1,6 @@
 # Work log - index
 
-**Current state (2026-06-01):** Phase 0 is complete and the `/gallery` route has been checked in-browser. Phase A is complete with a demo `/login` flow, a `/console` support shell, static ticket seed data, derived inbox stats, and Playwright coverage for login -> inbox plus a serious/critical axe scan. Desktop and mobile screenshots were checked for the new shell. **Next:** choose whether Phase B starts with static ticket data or first wires SQLite/Drizzle seed data before adding edit forms.
+**Current state (2026-06-01):** Phase 0 and Phase A complete. Phase B started on branch `phase-b-simple-forms` (decision: static ticket data + a client-visible MSW API boundary; SQLite/Drizzle deferred to ~Phase E). Landed: react-hook-form + Zod, `components/ui` form primitives (input/textarea/label), an MSW `PATCH /api/tickets/:id` save boundary with slow/flaky/invalid scenarios, an editable ticket form in the console, an overlay-free forms gallery, and the first bug kata (**double submit during slow save**) with repro + Playwright tests + catalog entry. `tsc`, `eslint`, and `pnpm test:e2e` (6/6) all green. **Next:** more Phase B primitives (Switch/Checkbox/Radio/Toggle as `ui` components) and the remaining katas (loading width shift, validation layout shift, first-invalid-field focus, tab order, flaky retry, server validation).
 
 Each entry points to a detail file under `logs/`. Index stays lightweight.
 
@@ -16,3 +16,7 @@ After each commit, update the **Current state** line above + the relevant index 
 ## Phase A - Console Shell
 
 - [console-shell](logs/phase-a-console-shell.md) - **done** - 2026-06-01
+
+## Phase B - Simple Forms
+
+- [simple-forms](logs/phase-b-simple-forms.md) - **in progress** - 2026-06-01

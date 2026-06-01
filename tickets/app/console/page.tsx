@@ -12,6 +12,7 @@ import {
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { TicketEditForm } from "./_components/ticket-edit-form"
 import {
   inboxStats,
   priorityLabels,
@@ -193,12 +194,8 @@ export default function ConsolePage() {
                   <p className="font-mono text-xs text-muted-foreground">
                     {selectedTicket.id}
                   </p>
-                  <h2 className="text-lg font-semibold">{selectedTicket.subject}</h2>
+                  <h2 className="text-lg font-semibold">Edit ticket</h2>
                 </div>
-
-                <p className="text-sm leading-6 text-muted-foreground">
-                  {selectedTicket.summary}
-                </p>
 
                 <dl className="grid gap-3 text-sm">
                   <div className="flex items-center justify-between gap-3 border-b pb-2">
@@ -215,10 +212,13 @@ export default function ConsolePage() {
                   </div>
                 </dl>
 
-                <div className="flex gap-2">
-                  <Button>Open ticket</Button>
-                  <Button variant="outline">Assign</Button>
-                </div>
+                <TicketEditForm
+                  ticketId={selectedTicket.id}
+                  defaultValues={{
+                    subject: selectedTicket.subject,
+                    summary: selectedTicket.summary,
+                  }}
+                />
               </div>
             </aside>
           </div>

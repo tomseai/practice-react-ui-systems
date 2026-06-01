@@ -19,3 +19,20 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 **Test:** `tests/playwright/...`
 ```
 
+---
+
+## Async
+
+### Double submit during a slow save
+
+**Symptom:** During a save that takes ~2s, an impatient agent clicks the Save button a second time and two identical `PATCH /api/tickets/:id` requests are fired. With real persistence this races (last-write-wins, duplicate side effects); against a flaky endpoint it can also double-toast.
+
+**Root cause:** The submit handler is not guarded against re-entrancy while a request is in flight. `react-hook-form`'s `handleSubmit` does **not** block concurrent submissions on its own, and a plain button stays clickable for the whole duration of the async `onSubmit`.
+
+**Fix:** Disable the submit button while the request is pending and make the handler re-entrancy-safe. With react-hook-form, bind `disabled={formState.isSubmitting}` on the button (it stays `true` for the lifetime of the async `onSubmit`). In the bare-`useState` repro the same is expressed as `disabled={isSubmitting}` plus an early `if (isSubmitting) return` in the handler. Mirror the state with `aria-busy` so assistive tech is told the control is busy, not just visually spinning.
+
+**Prevention:** Treat "button disabled + busy while a mutation is in flight" as a default for every submit. The Playwright test clicks Save, asserts the button is `disabled` and `aria-busy="true"` mid-flight, force-clicks again, and asserts exactly one request fired — and a sibling test removes the guard to prove the second request really does fire. Note: MSW must be controlling the page first, so the test gates on the gallery's "MSW ready" indicator before interacting.
+
+**Repro:** `/gallery/bugs/double-submit-slow-save`
+**Test:** `tests/playwright/double-submit-slow-save.spec.ts`
+

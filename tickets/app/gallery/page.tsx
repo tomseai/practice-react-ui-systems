@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, Boxes, FlaskConical, MousePointerClick } from "lucide-react"
+import { ArrowRight, Boxes, Bug, FlaskConical, MousePointerClick } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { MswStatus } from "./_components/msw-status"
@@ -17,7 +17,16 @@ const sections = [
     title: "Forms",
     description: "Overlay-free form controls before composite fields arrive.",
     icon: FlaskConical,
-    status: "Shell",
+    status: "Ready",
+  },
+]
+
+const bugKatas = [
+  {
+    href: "/gallery/bugs/double-submit-slow-save",
+    title: "Double submit during slow save",
+    description: "A 2s save fires twice without an in-flight guard.",
+    category: "Async",
   },
 ]
 
@@ -88,6 +97,42 @@ export default function GalleryPage() {
                 </Link>
               )
             })}
+          </div>
+        </section>
+
+        <section aria-labelledby="gallery-bugs" className="space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <h2 id="gallery-bugs" className="text-lg font-semibold">
+              Bug katas
+            </h2>
+            <p className="text-sm text-muted-foreground">Minimal repros</p>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            {bugKatas.map((kata) => (
+              <Link
+                key={kata.href}
+                href={kata.href}
+                className="group rounded-lg border bg-card p-4 text-card-foreground outline-none transition-colors hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex min-w-0 gap-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                      <Bug className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 space-y-1">
+                      <span className="block font-medium">{kata.title}</span>
+                      <span className="block text-sm leading-6 text-muted-foreground">
+                        {kata.description}
+                      </span>
+                    </span>
+                  </div>
+                  <span className="shrink-0 rounded-md border px-2 py-1 text-xs text-muted-foreground">
+                    {kata.category}
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
       </div>
