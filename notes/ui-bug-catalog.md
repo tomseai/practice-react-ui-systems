@@ -65,3 +65,20 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/validation-error-layout-shift`
 **Test:** `tests/playwright/validation-error-layout-shift.spec.ts`
+
+---
+
+## Accessibility
+
+### Server validation does not focus first invalid field
+
+**Symptom:** A server-side validation error appears after submit, but keyboard focus stays on the submit button instead of moving to the first rejected field.
+
+**Root cause:** Server errors were mapped into `react-hook-form` with `setError(...)`, but the form did not request focus for the first field error.
+
+**Fix:** Apply `setError(field, { message }, { shouldFocus: true })` only for the first server-returned field error, and set the remaining errors without focus requests.
+
+**Prevention:** When validation errors appear after an explicit submit action, whether from server-side validation or delayed client-side validation, move focus to the first invalid field so the user can immediately correct the earliest blocking error.
+
+**Repro:** `/gallery/bugs/server-validation-focus`
+**Test:** `tests/playwright/server-validation-focus.spec.ts`
