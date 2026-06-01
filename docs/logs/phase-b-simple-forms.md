@@ -34,7 +34,7 @@ Live before/after: a "Guard against double submit" toggle lets you witness the b
 
 - Drill fixed after user diagnosis: `loading-button-width-shift` keeps the `Save` label stable and swaps only the icon during loading, so adjacent actions do not move. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `validation-error-layout-shift` reserves error-message space before submit, so validation feedback does not push the action row. The catalog entry now includes the user's prevention wording.
-- Drill prepared: `server-validation-focus` is intentionally broken and has a failing Playwright test. It uses the shared `TicketEditForm` plus MSW 422 response and should stop for user diagnosis before fixing it.
+- Drill fixed after user diagnosis: `server-validation-focus` applies RHF `setError(..., { shouldFocus: true })` only to the first server-returned field error, so the first rejected field receives focus. Catalog prevention line is pending user wording.
 - Remaining Phase B primitives not yet built as gallery stories with states: Toggle, ToggleGroup, Switch, Checkbox/Radio as `components/ui` primitives (currently native in the showcase).
 - Remaining katas: loading button width shift, validation error layout shift, first-invalid-field focus, tab order with conditional fields, flaky-save retry, server-validation (the `flaky`/`invalid` MSW scenarios are built but not yet exercised by a kata).
 - Decide whether to migrate per-bug repros to the planned `gallery/bugs/[slug]` dynamic route once a second kata lands.

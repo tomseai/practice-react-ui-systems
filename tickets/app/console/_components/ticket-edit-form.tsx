@@ -66,8 +66,16 @@ export function TicketEditForm({
 
       if (response.status === 422) {
         const data = (await response.json()) as ServerErrors
-        for (const [field, message] of Object.entries(data.errors ?? {})) {
-          setError(field as keyof TicketFormValues, { message })
+        const serverErrors = Object.entries(data.errors ?? {}) as Array<
+          [keyof TicketFormValues, string]
+        >
+
+        for (const [index, [field, message]] of serverErrors.entries()) {
+          setError(
+            field,
+            { message },
+            index === 0 ? { shouldFocus: true } : undefined
+          )
         }
         setStatus("error")
         setServerMessage("Some fields were rejected by the server.")
