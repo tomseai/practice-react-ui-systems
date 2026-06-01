@@ -10,9 +10,9 @@ import { Label } from "@/components/ui/label"
 
 // Drill kata: loading button width shift.
 //
-// This page is intentionally broken. When the save starts, the primary button
-// swaps "Save" for a longer loading label, so its width grows and pushes the
-// adjacent Cancel button. The failing Playwright test captures that movement.
+// User diagnosis: the primary button changed width because the loading state
+// replaced "Save" with a longer label. The fix keeps the label stable and swaps
+// only the icon/spinner while the request is in flight.
 export default function LoadingButtonWidthShiftPage() {
   const [isSaving, setIsSaving] = useState(false)
   const [completed, setCompleted] = useState(0)
@@ -48,8 +48,8 @@ export default function LoadingButtonWidthShiftPage() {
           </Button>
           <h1 className="text-3xl font-semibold">Loading button width shift</h1>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-            The save takes two seconds. The broken loading label grows wider
-            than the idle label and shifts the adjacent action.
+            The save takes two seconds. The button keeps the same label while
+            the loading icon communicates progress.
           </p>
         </header>
 
@@ -79,7 +79,7 @@ export default function LoadingButtonWidthShiftPage() {
               ) : (
                 <Save data-icon="inline-start" aria-hidden="true" />
               )}
-              {isSaving ? "Saving customer reply..." : "Save"}
+              Save
             </Button>
 
             <Button type="button" variant="outline" data-testid="cancel-action">
