@@ -15,6 +15,7 @@ Data layer for Phase B forms = **static ticket data + a client-visible MSW API b
 - **MSW save boundary** (`lib/mocks/ticket-save.ts`): `PATCH /api/tickets/:id` with switchable scenarios (`ok` / `slow` / `flaky` / `invalid`) selected via the `x-mock-scenario` header (or `?scenario=`). Implements several of the plan's "First MSW scenarios" behind one endpoint so katas stay deterministic. Wired into `handlers.ts`.
 - **Console (real usage):** `app/console/_components/ticket-edit-form.tsx` — react-hook-form + Zod edit form (subject + summary) with idle/submitting/success/error states, `aria-invalid` + `aria-describedby` wiring, server 422 → field errors, and the correct double-submit guard. Embedded in the ticket detail panel.
 - **Gallery (isolation):** fleshed out `/gallery/forms` with overlay-free controls (text input idle/invalid/disabled, textarea, native select, radio group, checkbox); added a "Bug katas" section to the gallery index.
+- **Review cleanup:** `zod` is actually pinned with `~4.0.17` in `package.json`/lockfile, the console scope note now reflects Phase B, and placeholder console links were removed until real destinations exist.
 
 ## First bug kata
 

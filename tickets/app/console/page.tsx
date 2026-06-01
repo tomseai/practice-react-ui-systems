@@ -24,7 +24,7 @@ import {
 } from "@/lib/tickets/data"
 
 const navItems = [
-  { label: "Inbox", icon: Inbox, active: true },
+  { label: "Inbox", icon: Inbox, href: "/console", active: true },
   { label: "Dashboard", icon: LayoutDashboard, active: false },
   { label: "Support", icon: LifeBuoy, active: false },
   { label: "Settings", icon: Settings, active: false },
@@ -57,29 +57,45 @@ export default function ConsolePage() {
             {navItems.map((item) => {
               const Icon = item.icon
 
+              const className = cn(
+                "flex h-9 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium outline-none transition focus-visible:ring-3 focus-visible:ring-ring/50 lg:w-full",
+                item.active
+                  ? "bg-background text-foreground shadow-sm"
+                  : "cursor-not-allowed text-muted-foreground opacity-70"
+              )
+
+              if (item.active) {
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href ?? "/console"}
+                    aria-current="page"
+                    className={className}
+                  >
+                    <Icon className="size-4" aria-hidden="true" />
+                    {item.label}
+                  </Link>
+                )
+              }
+
               return (
-                <a
+                <button
                   key={item.label}
-                  href="#"
-                  aria-current={item.active ? "page" : undefined}
-                  className={cn(
-                    "flex h-9 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium outline-none transition focus-visible:ring-3 focus-visible:ring-ring/50",
-                    item.active
-                      ? "bg-background text-foreground shadow-sm"
-                      : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
-                  )}
+                  type="button"
+                  disabled
+                  className={className}
                 >
                   <Icon className="size-4" aria-hidden="true" />
                   {item.label}
-                </a>
+                </button>
               )
             })}
           </nav>
 
           <div className="mt-6 hidden rounded-md border bg-background p-3 text-sm text-muted-foreground lg:block">
-            <p className="font-medium text-foreground">Phase A scope</p>
+            <p className="font-medium text-foreground">Phase B scope</p>
             <p className="mt-1 leading-5">
-              Static inbox, simple login, no overlays, no async mutation bugs yet.
+              Static ticket data, editable detail form, and MSW-backed save states.
             </p>
           </div>
         </aside>
@@ -139,9 +155,9 @@ export default function ConsolePage() {
 
                       return (
                         <li key={ticket.id}>
-                          <a
-                            href={`#${ticket.id}`}
-                            className="grid gap-3 bg-background p-4 outline-none transition hover:bg-muted/60 focus-visible:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 sm:grid-cols-[minmax(0,1fr)_auto]"
+                          <article
+                            id={ticket.id}
+                            className="grid gap-3 bg-background p-4 sm:grid-cols-[minmax(0,1fr)_auto]"
                           >
                             <span className="min-w-0 space-y-2">
                               <span className="flex flex-wrap items-center gap-2">
@@ -179,7 +195,7 @@ export default function ConsolePage() {
                             <span className="text-sm text-muted-foreground sm:pt-1">
                               {ticket.updatedAt}
                             </span>
-                          </a>
+                          </article>
                         </li>
                       )
                     })}
