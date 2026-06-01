@@ -15,6 +15,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 
 ## Open / next
 
-- Add the first Phase C Drill Mode kata around dialog focus restoration or broken custom triggers.
+- Drill prepared: `dialog-focus-return` is intentionally broken and has a failing Playwright test. It demonstrates a dialog that closes without returning focus to the trigger and should stop for user diagnosis before fixing it.
 - Continue overlay primitives after Dialog: AlertDialog, Sheet/Drawer, Popover, Tooltip, DropdownMenu.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.

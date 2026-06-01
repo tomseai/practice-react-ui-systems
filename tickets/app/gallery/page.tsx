@@ -72,6 +72,12 @@ const bugKatas = [
     description: "A temporary save failure leaves no usable retry path.",
     category: "Async",
   },
+  {
+    href: "/gallery/bugs/dialog-focus-return",
+    title: "Dialog focus return",
+    description: "Closing a modal does not return focus to its trigger.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {
