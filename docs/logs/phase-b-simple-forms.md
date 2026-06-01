@@ -32,7 +32,7 @@ Live before/after: a "Guard against double submit" toggle lets you witness the b
 
 ## Open / next
 
-- Drill fixed after user diagnosis: `loading-button-width-shift` keeps the `Save` label stable and swaps only the icon during loading, so adjacent actions do not move. Catalog prevention line is still pending user wording.
+- Drill fixed after user diagnosis: `loading-button-width-shift` keeps the `Save` label stable and swaps only the icon during loading, so adjacent actions do not move. The catalog entry now includes the user's prevention wording.
 - Remaining Phase B primitives not yet built as gallery stories with states: Toggle, ToggleGroup, Switch, Checkbox/Radio as `components/ui` primitives (currently native in the showcase).
 - Remaining katas: loading button width shift, validation error layout shift, first-invalid-field focus, tab order with conditional fields, flaky-save retry, server-validation (the `flaky`/`invalid` MSW scenarios are built but not yet exercised by a kata).
 - Decide whether to migrate per-bug repros to the planned `gallery/bugs/[slug]` dynamic route once a second kata lands.

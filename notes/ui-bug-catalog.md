@@ -36,3 +36,19 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 **Repro:** `/gallery/bugs/double-submit-slow-save`
 **Test:** `tests/playwright/double-submit-slow-save.spec.ts`
 
+---
+
+## Layout
+
+### Loading button width shift
+
+**Symptom:** When the save enters a loading state, the primary button becomes wider and pushes the adjacent Cancel action sideways.
+
+**Root cause:** The loading state replaced the short `Save` label with a longer phrase. Because the action row uses normal flex layout, the wider primary button changed the row geometry.
+
+**Fix:** Keep the visible button label stable as `Save` across idle and loading states. Communicate loading by swapping the icon to a spinner and keeping `disabled` plus `aria-busy` while the request is in flight.
+
+**Prevention:** Ensure button width remains stable across all status changes; loading, success, and error states should not change the button's layout footprint or shift adjacent actions.
+
+**Repro:** `/gallery/bugs/loading-button-width-shift`
+**Test:** `tests/playwright/loading-button-width-shift.spec.ts`
