@@ -1,6 +1,6 @@
 # Work log - index
 
-**Current state (2026-05-25):** Phase 0 core setup is complete. The Next.js app lives under `tickets/` with `pnpm@11.3.0`, shadcn/Radix initialized, a `/gallery` shell, `/gallery/buttons`, `/gallery/forms`, MSW browser worker integration, and Playwright + axe tests. `pnpm run build` passes. `pnpm run test:e2e` runs a gallery smoke test plus a serious/critical axe scan and exits cleanly through a small Windows-safe runner. **Next:** inspect the working `/gallery` route in-browser, then check in before moving to Phase A.
+**Current state (2026-06-01):** Phase 0 is complete and the `/gallery` route has been checked in-browser. Phase A is complete with a local `/login` flow, a `/console` support shell, static ticket seed data, and Playwright coverage for login -> inbox plus a serious/critical axe scan. Desktop and mobile screenshots were checked for the new shell. **Next:** choose whether Phase B starts with static ticket data or first wires SQLite/Drizzle seed data before adding edit forms.
 
 Each entry points to a detail file under `logs/`. Index stays lightweight.
 
@@ -12,3 +12,7 @@ After each commit, update the **Current state** line above + the relevant index 
 - [bootstrap](logs/phase-0-bootstrap.md) - **done** - 2026-05-25
 - [repo-guidance](logs/phase-0-repo-guidance.md) - **done** - 2026-05-25
 - [gallery-test-setup](logs/phase-0-gallery-test-setup.md) - **done** - 2026-05-25
+
+## Phase A - Console Shell
+
+- [console-shell](logs/phase-a-console-shell.md) - **done** - 2026-06-01
