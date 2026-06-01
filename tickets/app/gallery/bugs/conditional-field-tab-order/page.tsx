@@ -58,21 +58,8 @@ export default function ConditionalFieldTabOrderPage() {
           </Label>
 
           <div className="flex flex-col gap-5">
-            <div
-              data-testid="action-row"
-              className="order-2 flex items-center gap-3"
-            >
-              <Button type="submit">
-                <Send data-icon="inline-start" aria-hidden="true" />
-                Save ticket
-              </Button>
-              <Button type="button" variant="outline">
-                Cancel
-              </Button>
-            </div>
-
             {escalated && (
-              <div className="order-1 grid gap-2 rounded-md border bg-card p-4">
+              <div className="grid gap-2 rounded-md border bg-card p-4">
                 <Label htmlFor="escalation-reason">Escalation reason</Label>
                 <Textarea
                   id="escalation-reason"
@@ -81,6 +68,16 @@ export default function ConditionalFieldTabOrderPage() {
                 />
               </div>
             )}
+
+            <div data-testid="action-row" className="flex items-center gap-3">
+              <Button type="submit">
+                <Send data-icon="inline-start" aria-hidden="true" />
+                Save ticket
+              </Button>
+              <Button type="button" variant="outline">
+                Cancel
+              </Button>
+            </div>
           </div>
         </form>
 

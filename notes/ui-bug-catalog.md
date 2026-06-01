@@ -82,3 +82,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/server-validation-focus`
 **Test:** `tests/playwright/server-validation-focus.spec.ts`
+
+### Conditional field tab order
+
+**Symptom:** After enabling escalation, the newly shown escalation field appears above the action row, but pressing Tab from the checkbox moves focus to the Save button instead of the new field.
+
+**Root cause:** CSS `order-*` changed the visual order of flex children while the DOM order still placed the action row before the conditional field. Keyboard tab order follows DOM order, not the visual order created by CSS ordering.
+
+**Fix:** Move the conditional field before the action row in JSX and remove the CSS `order-*` classes, so DOM order and visual order match.
+
+**Prevention:** Keep form DOM order aligned with the visual reading and tab order. Do not use CSS ordering to fake form flow; place conditional fields in the DOM where keyboard users should encounter them.
+
+**Repro:** `/gallery/bugs/conditional-field-tab-order`
+**Test:** `tests/playwright/conditional-field-tab-order.spec.ts`
