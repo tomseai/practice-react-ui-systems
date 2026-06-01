@@ -10,8 +10,9 @@ import { Label } from "@/components/ui/label"
 
 // Drill kata: validation error layout shift.
 //
-// This page is intentionally broken. The validation error is inserted only
-// after submit, so the field grows and pushes the action row down.
+// User diagnosis: the error text was inserted only after submit, adding new
+// height above the actions. The fix reserves the error row up front and only
+// changes its content/state when validation fails.
 export default function ValidationErrorLayoutShiftPage() {
   const [showError, setShowError] = useState(false)
 
@@ -34,8 +35,8 @@ export default function ValidationErrorLayoutShiftPage() {
             Validation error layout shift
           </h1>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-            Submit the empty form. The error appears below the field and moves
-            the actions, which is the bug to diagnose.
+            Submit the empty form. The error row already has reserved space, so
+            the actions keep their position when feedback appears.
           </p>
         </header>
 
@@ -53,15 +54,16 @@ export default function ValidationErrorLayoutShiftPage() {
               aria-describedby={showError ? "shift-subject-error" : undefined}
               placeholder="Leave this empty"
             />
-            {showError && (
-              <p
-                id="shift-subject-error"
-                role="alert"
-                className="text-xs text-destructive"
-              >
-                Subject is required before this ticket can be saved.
-              </p>
-            )}
+            <p
+              id="shift-subject-error"
+              role={showError ? "alert" : undefined}
+              aria-hidden={showError ? undefined : true}
+              className="min-h-4 text-xs text-destructive"
+            >
+              {showError
+                ? "Subject is required before this ticket can be saved."
+                : null}
+            </p>
           </div>
 
           <div data-testid="action-row" className="flex items-center gap-3">
