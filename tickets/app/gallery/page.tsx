@@ -1,5 +1,12 @@
 import Link from "next/link"
-import { ArrowRight, Boxes, Bug, FlaskConical, MousePointerClick } from "lucide-react"
+import {
+  ArrowRight,
+  Boxes,
+  Bug,
+  FlaskConical,
+  MousePointerClick,
+  PanelsTopLeft,
+} from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { MswStatus } from "./_components/msw-status"
@@ -18,6 +25,13 @@ const sections = [
     description: "Overlay-free form controls before composite fields arrive.",
     icon: FlaskConical,
     status: "Ready",
+  },
+  {
+    href: "/gallery/dialogs",
+    title: "Dialogs",
+    description: "Modal overlays, focus trap, Escape, and focus return.",
+    icon: PanelsTopLeft,
+    status: "Started",
   },
 ]
 

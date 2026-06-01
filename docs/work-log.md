@@ -1,6 +1,6 @@
 # Work log - index
 
-**Current state (2026-06-01):** Phase 0 and Phase A complete. Phase B is in progress (decision: static ticket data + a client-visible MSW API boundary; SQLite/Drizzle deferred to ~Phase E). Landed: react-hook-form + Zod, `components/ui` form primitives (input/textarea/label/checkbox/radio-group/switch/toggle/toggle-group), an MSW `PATCH /api/tickets/:id` save boundary with slow/flaky/invalid scenarios, an editable ticket form in the console, an overlay-free forms gallery, and the first bug kata (**double submit during slow save**) with repro + Playwright tests + catalog entry. Review cleanup fixed the `zod` pin and removed placeholder console links. New learning rule: future bug katas default to Drill Mode, where Codex scaffolds the broken exercise and stops for user diagnosis before fixing. The **loading button width shift**, **validation error layout shift**, **server validation focus**, **conditional field tab order**, and **flaky save retry** drills were diagnosed by the user, fixed, and recorded in the catalog with the user's prevention wording. **Next:** finish Phase B review or start Phase C overlay primitives.
+**Current state (2026-06-01):** Phase 0 and Phase A complete. Phase B is effectively complete for simple forms: react-hook-form + Zod, `components/ui` form primitives (input/textarea/label/checkbox/radio-group/switch/toggle/toggle-group), MSW save scenarios, editable console form, overlay-free forms gallery, and the simple-form bug drills are all landed and cataloged. Phase C has started with a Radix-backed `Dialog` wrapper and `/gallery/dialogs` story covering keyboard open, initial focus, Escape close, focus return, and axe scanning. **Next:** prepare the first Phase C Drill Mode kata around dialog focus restoration or custom trigger refs.
 
 Each entry points to a detail file under `logs/`. Index stays lightweight.
 
@@ -19,7 +19,11 @@ After each commit, update the **Current state** line above + the relevant index 
 
 ## Phase B - Simple Forms
 
-- [simple-forms](logs/phase-b-simple-forms.md) - **in progress** - 2026-06-01
+- [simple-forms](logs/phase-b-simple-forms.md) - **done** - 2026-06-01
+
+## Phase C - Overlay Primitives
+
+- [overlay-primitives](logs/phase-c-overlay-primitives.md) - **in progress** - 2026-06-01
 
 ## Project Process
 

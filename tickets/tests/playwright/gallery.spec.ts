@@ -47,3 +47,21 @@ test("forms gallery exposes interactive choice primitives", async ({ page }) => 
   await italic.click()
   await expect(italic).toHaveAttribute("aria-pressed", "true")
 })
+
+test("dialog gallery supports keyboard open close and focus return", async ({
+  page,
+}) => {
+  await page.goto("/gallery/dialogs")
+
+  const trigger = page.getByRole("button", { name: "Edit ticket" })
+  await trigger.focus()
+  await page.keyboard.press("Enter")
+
+  const dialog = page.getByRole("dialog", { name: "Edit ticket" })
+  await expect(dialog).toBeVisible()
+  await expect(page.getByLabel("Subject")).toBeFocused()
+
+  await page.keyboard.press("Escape")
+  await expect(dialog).toBeHidden()
+  await expect(trigger).toBeFocused()
+})
