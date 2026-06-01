@@ -36,6 +36,25 @@ These are two orthogonal axes of frontend quality over the same data model. Reus
 
 ---
 
+## Learning Protocol: Drill Mode
+
+**Decision update (2026-06-01): new bug katas should default to learner-led diagnosis.**
+
+This project is useful only if the user builds diagnostic intuition, not if the agent silently completes the whole loop. Codex should act as a fast scaffold, test writer, and reviewer, while the user owns the diagnosis and prevention rule.
+
+Default kata workflow:
+
+1. Codex prepares the broken exercise: repro page, failing Playwright test, MSW/mock setup if needed, and a short symptom description.
+2. Codex stops before the fix.
+3. The user writes or explains the expected root cause, where they would look for the fix, and what the test should prove.
+4. The user attempts the fix, or gives a concrete fix direction for Codex to type.
+5. Codex reviews the fix, fills missing edge cases, runs verification, and cleans up code only after the user-led diagnosis step.
+6. The user writes the `Prevention` line in `notes/ui-bug-catalog.md` in their own words.
+
+Exceptions are allowed for boring scaffolding, dependency setup, mechanical refactors, and explicit user requests. Even then, preserve the learning loop: the agent should not turn bug katas into polished demos where the user only approves the result.
+
+---
+
 ## Stack Decisions
 
 ```text
@@ -402,11 +421,12 @@ This note should not become a framework-war essay. It is a translation table for
 1. Open this doc.
 2. Treat the 2026-05-25 start-now decision as authoritative.
 3. Confirm that the stack and decisions still stand.
-4. Use this repository root as the project root and `tickets/` as the app folder.
-5. Ask whether to reuse SQLite/schema/seed data from the performance project or start fresh.
-6. Start Phase 0 with `pnpm@11.3.0`.
-7. After Phase 0, stop and show the working `/gallery` shell plus the first axe scan.
-8. Do not take preemptive steps. Each phase gets a check-in before continuing.
+4. Follow the 2026-06-01 Drill Mode decision for new bug katas: scaffold the broken exercise, then stop for user diagnosis before fixing.
+5. Use this repository root as the project root and `tickets/` as the app folder.
+6. Ask whether to reuse SQLite/schema/seed data from the performance project or start fresh.
+7. Start Phase 0 with `pnpm@11.3.0`.
+8. After Phase 0, stop and show the working `/gallery` shell plus the first axe scan.
+9. Do not take preemptive steps. Each phase gets a check-in before continuing.
 
 ---
 
