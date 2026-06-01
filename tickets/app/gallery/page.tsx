@@ -86,6 +86,12 @@ const bugKatas = [
     description: "Closing a modal does not return focus to its trigger.",
     category: "Overlay",
   },
+  {
+    href: "/gallery/bugs/nested-popover-escape",
+    title: "Nested popover Escape",
+    description: "Escape closes both nested popover and parent dialog.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {
