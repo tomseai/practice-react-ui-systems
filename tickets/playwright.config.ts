@@ -17,6 +17,8 @@ export default defineConfig({
   webServer: externalServer
     ? undefined
     : {
+        // The pnpm e2e script uses scripts/run-e2e.mjs for reliable
+        // Windows cleanup; this fallback keeps direct Playwright runs usable.
         command: ".\\node_modules\\.bin\\next.CMD dev --port 3101",
         url: "http://localhost:3101/gallery",
         reuseExistingServer: false,

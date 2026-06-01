@@ -1,4 +1,10 @@
-import { AlertCircle, CheckCircle2, Clock3, MessageSquareWarning } from "lucide-react"
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock3,
+  MessageSquareWarning,
+  type LucideIcon,
+} from "lucide-react"
 
 export type TicketStatus = "open" | "pending" | "resolved"
 export type TicketPriority = "urgent" | "high" | "normal"
@@ -93,14 +99,30 @@ export const priorityStyles: Record<TicketPriority, string> = {
   normal: "border-border bg-muted text-muted-foreground",
 }
 
-export const statusIcons = {
+export const statusIcons: Record<TicketStatus, LucideIcon> = {
   open: AlertCircle,
   pending: Clock3,
   resolved: CheckCircle2,
 }
 
+const ticketStatusCounts = tickets.reduce<Record<TicketStatus, number>>(
+  (counts, ticket) => ({
+    ...counts,
+    [ticket.status]: counts[ticket.status] + 1,
+  }),
+  {
+    open: 0,
+    pending: 0,
+    resolved: 0,
+  }
+)
+
 export const inboxStats = [
-  { label: "Open", value: "2", icon: MessageSquareWarning },
-  { label: "Pending", value: "1", icon: Clock3 },
-  { label: "Resolved today", value: "1", icon: CheckCircle2 },
+  { label: "Open", value: ticketStatusCounts.open, icon: MessageSquareWarning },
+  { label: "Pending", value: ticketStatusCounts.pending, icon: Clock3 },
+  {
+    label: "Resolved today",
+    value: ticketStatusCounts.resolved,
+    icon: CheckCircle2,
+  },
 ]
