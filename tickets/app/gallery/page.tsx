@@ -52,6 +52,12 @@ const bugKatas = [
     description: "A visually inserted field appears after actions in DOM order.",
     category: "Keyboard",
   },
+  {
+    href: "/gallery/bugs/flaky-save-retry",
+    title: "Flaky save retry",
+    description: "A temporary save failure leaves no usable retry path.",
+    category: "Async",
+  },
 ]
 
 export default function GalleryPage() {
