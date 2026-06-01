@@ -46,6 +46,12 @@ const bugKatas = [
     description: "A 422 field error appears without moving focus to the field.",
     category: "Accessibility",
   },
+  {
+    href: "/gallery/bugs/conditional-field-tab-order",
+    title: "Conditional field tab order",
+    description: "A visually inserted field appears after actions in DOM order.",
+    category: "Keyboard",
+  },
 ]
 
 export default function GalleryPage() {
