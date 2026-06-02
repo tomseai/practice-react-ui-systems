@@ -98,6 +98,12 @@ const bugKatas = [
     description: "Opening a modal does not focus the first editable field.",
     category: "Overlay",
   },
+  {
+    href: "/gallery/bugs/controlled-dialog-trigger",
+    title: "Controlled dialog trigger",
+    description: "A manually controlled modal loses focus return to its opener.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {
