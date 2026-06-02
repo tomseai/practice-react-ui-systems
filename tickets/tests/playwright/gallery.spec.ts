@@ -88,3 +88,28 @@ test("popover gallery supports keyboard open close and focus return", async ({
   await expect(apply).toBeHidden()
   await expect(trigger).toBeFocused()
 })
+
+test("dropdown menu gallery supports keyboard roving focus and selection", async ({
+  page,
+}) => {
+  await page.goto("/gallery/dropdown-menus")
+  await expect(
+    page.getByRole("heading", { name: "Dropdown menus" })
+  ).toBeVisible()
+
+  const trigger = page.getByRole("button", { name: "Actions" })
+  await trigger.focus()
+  await page.keyboard.press("Enter")
+
+  const assign = page.getByRole("menuitem", { name: "Assign to me" })
+  await expect(assign).toBeVisible()
+  await expect(assign).toBeFocused()
+
+  await page.keyboard.press("ArrowDown")
+  await expect(
+    page.getByRole("menuitem", { name: "Snooze until tomorrow" })
+  ).toBeFocused()
+
+  await page.keyboard.press("Escape")
+  await expect(trigger).toBeFocused()
+})

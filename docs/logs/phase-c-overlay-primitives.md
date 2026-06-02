@@ -8,6 +8,8 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Added `/gallery/dialogs` with a basic edit-ticket modal that exercises trigger, content, title/description, close controls, form fields, and footer actions.
 - Added a thin Radix-backed `Popover` wrapper in `components/ui/popover.tsx`.
 - Added `/gallery/popovers` with a ticket filter popover that exercises trigger, anchored content, radio items, checkbox, and action controls.
+- Added a thin Radix-backed `DropdownMenu` wrapper in `components/ui/dropdown-menu.tsx`.
+- Added `/gallery/dropdown-menus` with action, checkbox, radio, destructive, and icon-trigger menu examples.
 - Linked Dialogs and Popovers from the gallery index as the first Phase C component stories.
 - Popover story is intentionally a client page so the Radix root, trigger, and content stay in one client-rendered overlay boundary. Splitting this story across the server/client boundary caused hydration mismatch during the first pass.
 
@@ -15,7 +17,8 @@ Status: **in progress** - started 2026-06-01 on `main`.
 
 - Playwright covers keyboard open via focused trigger + Enter, initial focus inside the dialog, Escape close, and focus restoration to the trigger.
 - Playwright covers keyboard open/close and focus return for the popover story.
-- Axe coverage now includes `/gallery/dialogs` and `/gallery/popovers` alongside `/gallery` and `/gallery/forms`.
+- Playwright covers roving focus and Escape focus return for the dropdown menu story.
+- Axe coverage now includes `/gallery/dialogs`, `/gallery/popovers`, and `/gallery/dropdown-menus` alongside `/gallery` and `/gallery/forms`.
 
 ## Open / next
 
@@ -24,5 +27,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `dialog-initial-focus` removes the `onOpenAutoFocus` override and lets Radix move focus into the dialog by default. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `controlled-dialog-trigger` keeps the dialog controlled but uses `DialogTrigger asChild` for the opener, so Radix can restore focus after Escape. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `dialog-custom-trigger-ref` renders the custom trigger through the `Button` primitive and forwards Radix `asChild` props, so keyboard activation and focus lifecycle work. The catalog entry now includes the user's prevention wording.
+- Drill prepared: `dropdown-menu-action-keyboard` is intentionally broken and has a failing Playwright test. It demonstrates a visually plausible menu item that does not participate in Radix dropdown roving focus or keyboard selection.
 - Continue overlay primitives after Dialog/Popover: AlertDialog, Sheet/Drawer, Tooltip, DropdownMenu.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.

@@ -6,6 +6,7 @@ import {
   FlaskConical,
   MousePointerClick,
   PanelsTopLeft,
+  Rows3,
   SlidersHorizontal,
 } from "lucide-react"
 
@@ -39,6 +40,13 @@ const sections = [
     title: "Popovers",
     description: "Anchored overlays for lightweight contextual controls.",
     icon: SlidersHorizontal,
+    status: "Started",
+  },
+  {
+    href: "/gallery/dropdown-menus",
+    title: "Dropdown menus",
+    description: "Action menus, checked items, and roving focus.",
+    icon: Rows3,
     status: "Started",
   },
 ]
@@ -108,6 +116,12 @@ const bugKatas = [
     href: "/gallery/bugs/dialog-custom-trigger-ref",
     title: "Dialog custom trigger ref",
     description: "A custom trigger does not behave like a native button.",
+    category: "Overlay",
+  },
+  {
+    href: "/gallery/bugs/dropdown-menu-action-keyboard",
+    title: "Dropdown menu action keyboard",
+    description: "A menu action looks selectable but breaks arrow key flow.",
     category: "Overlay",
   },
 ]
