@@ -151,3 +151,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/dialog-initial-focus`
 **Test:** `tests/playwright/dialog-initial-focus.spec.ts`
+
+### Controlled dialog does not return focus to opener
+
+**Symptom:** A controlled dialog opens and closes correctly, but after closing with Escape, focus does not return to the button that opened it.
+
+**Root cause:** The dialog was opened by a plain button calling `setOpen(true)` instead of a `DialogTrigger`. Radix Dialog could manage the controlled `open` state, but it did not have a trigger relationship to restore focus to after close.
+
+**Fix:** Keep the dialog controlled, but wrap the opener with `DialogTrigger asChild` so Radix can associate the trigger element with the dialog lifecycle.
+
+**Prevention:** Prefer `DialogTrigger asChild` for modal openers, even when the dialog is controlled. If a dialog must open from a custom external control, store a stable opener ref and restore focus explicitly on close.
+
+**Repro:** `/gallery/bugs/controlled-dialog-trigger`
+**Test:** `tests/playwright/controlled-dialog-trigger.spec.ts`

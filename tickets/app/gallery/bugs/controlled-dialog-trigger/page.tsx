@@ -13,6 +13,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -42,9 +43,10 @@ export default function ControlledDialogTriggerPage() {
             Transfer ticket
           </h2>
           <div className="rounded-lg border bg-card p-4">
-            <Button onClick={() => setOpen(true)}>Start transfer</Button>
-
             <Dialog open={open} onOpenChange={setOpen}>
+              <DialogTrigger asChild>
+                <Button>Start transfer</Button>
+              </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Transfer ticket</DialogTitle>
