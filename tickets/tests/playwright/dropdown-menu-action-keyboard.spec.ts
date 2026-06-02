@@ -11,8 +11,14 @@ test("dropdown menu action can be selected with arrow keys and Enter", async ({
 
   const assign = page.getByRole("menuitem", { name: "Assign to me" })
   await expect(assign).toBeVisible()
+  await expect(assign).toBeFocused()
 
   await page.keyboard.press("ArrowDown")
+  await expect(
+    page.getByRole("menuitem", { name: "Snooze until tomorrow" })
+  ).toBeFocused()
+
+  await page.keyboard.press("ArrowUp")
   await expect(assign).toBeFocused()
 
   await page.keyboard.press("Enter")

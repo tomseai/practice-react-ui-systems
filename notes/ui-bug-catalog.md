@@ -177,3 +177,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/dialog-custom-trigger-ref`
 **Test:** `tests/playwright/dialog-custom-trigger-ref.spec.ts`
+
+### Dropdown menu item is not part of roving focus
+
+**Symptom:** A visually correct menu item is exposed as `role="menuitem"`, but arrow keys do not move focus to it and Enter does not select the action.
+
+**Root cause:** The menu item was hand-written as `div role="menuitem" tabIndex={0}`. It was not registered in the Radix dropdown menu collection, so it missed roving focus, keyboard selection, and menu lifecycle behavior.
+
+**Fix:** Render actions with `DropdownMenuItem` and attach the action through `onSelect`, so Radix owns menu item focus and selection semantics.
+
+**Prevention:** Do not replace Radix menu items with visually similar custom elements. Use the menu primitive for menu actions, or forward through `asChild` only when the child preserves the primitive's props, ref, and keyboard contract.
+
+**Repro:** `/gallery/bugs/dropdown-menu-action-keyboard`
+**Test:** `tests/playwright/dropdown-menu-action-keyboard.spec.ts`

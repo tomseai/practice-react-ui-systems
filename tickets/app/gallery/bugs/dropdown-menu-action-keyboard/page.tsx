@@ -8,29 +8,11 @@ import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-
-function BrokenMenuItem({
-  children,
-  onSelect,
-}: {
-  children: React.ReactNode
-  onSelect: () => void
-}) {
-  return (
-    <div
-      role="menuitem"
-      tabIndex={0}
-      className="flex h-8 cursor-default items-center rounded-sm px-2 text-sm outline-none select-none focus:bg-accent focus:text-accent-foreground"
-      onClick={onSelect}
-    >
-      {children}
-    </div>
-  )
-}
 
 export default function DropdownMenuActionKeyboardPage() {
   const [status, setStatus] = React.useState("No action selected")
@@ -67,16 +49,18 @@ export default function DropdownMenuActionKeyboardPage() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">
                 <DropdownMenuLabel>Ticket actions</DropdownMenuLabel>
-                <BrokenMenuItem onSelect={() => setStatus("Assignment queued")}>
+                <DropdownMenuItem
+                  onSelect={() => setStatus("Assignment queued")}
+                >
                   Assign to me
-                </BrokenMenuItem>
-                <BrokenMenuItem onSelect={() => setStatus("Reminder queued")}>
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => setStatus("Reminder queued")}>
                   Snooze until tomorrow
-                </BrokenMenuItem>
+                </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <BrokenMenuItem onSelect={() => setStatus("Ticket closed")}>
+                <DropdownMenuItem onSelect={() => setStatus("Ticket closed")}>
                   Close ticket
-                </BrokenMenuItem>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
