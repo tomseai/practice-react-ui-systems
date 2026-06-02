@@ -125,3 +125,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/dialog-focus-return`
 **Test:** `tests/playwright/dialog-focus-return.spec.ts`
+
+### Nested popover Escape closes parent dialog
+
+**Symptom:** Pressing Escape while a popover is open inside a dialog closes both the popover and the parent dialog, instead of closing only the innermost overlay first.
+
+**Root cause:** The popover's `onEscapeKeyDown` handler updated both overlay states: `setPopoverOpen(false)` and `setDialogOpen(false)`. The inner overlay was directly closing its parent layer.
+
+**Fix:** Remove the parent `setDialogOpen(false)` call from the popover Escape handler, so the first Escape only closes the popover. A second Escape can then close the still-focused parent dialog.
+
+**Prevention:** Nested overlay Escape handling should be scoped to the active layer. Inner overlays must not close parent overlay state unless the UI explicitly confirms a full dismiss action.
+
+**Repro:** `/gallery/bugs/nested-popover-escape`
+**Test:** `tests/playwright/nested-popover-escape.spec.ts`

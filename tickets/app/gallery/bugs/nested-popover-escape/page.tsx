@@ -83,7 +83,6 @@ export default function NestedPopoverEscapePage() {
                       align="end"
                       onEscapeKeyDown={() => {
                         setPopoverOpen(false)
-                        setDialogOpen(false)
                       }}
                     >
                       <div className="grid gap-4">
