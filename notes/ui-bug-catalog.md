@@ -138,3 +138,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/nested-popover-escape`
 **Test:** `tests/playwright/nested-popover-escape.spec.ts`
+
+### Dialog does not focus first editable field on open
+
+**Symptom:** Opening a modal dialog from the keyboard shows the dialog, but focus does not move to the first editable field.
+
+**Root cause:** The dialog content handled `onOpenAutoFocus` and called `event.preventDefault()`, which cancelled Radix Dialog's default initial focus behavior without moving focus anywhere else.
+
+**Fix:** Remove the `onOpenAutoFocus` override and let Radix move focus into the dialog by default.
+
+**Prevention:** Preserve Radix Dialog's default open autofocus unless there is a deliberate alternate initial focus target. If `onOpenAutoFocus` calls `preventDefault()`, the code must explicitly focus a meaningful element inside the dialog.
+
+**Repro:** `/gallery/bugs/dialog-initial-focus`
+**Test:** `tests/playwright/dialog-initial-focus.spec.ts`

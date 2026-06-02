@@ -44,11 +44,7 @@ export default function DialogInitialFocusPage() {
               <DialogTrigger asChild>
                 <Button>Edit assignee</Button>
               </DialogTrigger>
-              <DialogContent
-                onOpenAutoFocus={(event) => {
-                  event.preventDefault()
-                }}
-              >
+              <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Edit assignee</DialogTitle>
                   <DialogDescription>
