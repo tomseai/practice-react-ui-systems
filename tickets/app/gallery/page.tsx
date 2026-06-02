@@ -92,6 +92,12 @@ const bugKatas = [
     description: "Escape closes both nested popover and parent dialog.",
     category: "Overlay",
   },
+  {
+    href: "/gallery/bugs/dialog-initial-focus",
+    title: "Dialog initial focus",
+    description: "Opening a modal does not focus the first editable field.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {

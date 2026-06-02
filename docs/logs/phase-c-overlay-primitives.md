@@ -21,5 +21,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 
 - Drill fixed after user diagnosis: `dialog-focus-return` removes the `onCloseAutoFocus` override and lets Radix restore focus to `DialogTrigger` by default. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `nested-popover-escape` removes the parent `setDialogOpen(false)` call from the inner popover Escape handler, so Escape closes only the innermost overlay first. The catalog entry now includes the user's prevention wording.
+- Drill prepared: `dialog-initial-focus` is intentionally broken and has a failing Playwright test. It demonstrates a dialog that opens without moving focus to the first editable field and should stop for user diagnosis before fixing it.
 - Continue overlay primitives after Dialog/Popover: AlertDialog, Sheet/Drawer, Tooltip, DropdownMenu.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.
