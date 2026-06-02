@@ -164,3 +164,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/controlled-dialog-trigger`
 **Test:** `tests/playwright/controlled-dialog-trigger.spec.ts`
+
+### Custom dialog trigger does not behave like a button
+
+**Symptom:** A visually button-like custom trigger is focusable and announced as a button, but pressing Enter does not open the dialog.
+
+**Root cause:** The custom trigger rendered a `div role="button" tabIndex={0}` instead of a native button. It also did not forward the props/ref that Radix `DialogTrigger asChild` injects into its child.
+
+**Fix:** Render the trigger through the existing `Button` primitive and spread incoming props onto it, so Radix can attach its event handlers, ARIA/data attributes, and focus lifecycle to a real button element.
+
+**Prevention:** Components used as Radix `asChild` triggers should render a native interactive element and forward received props/ref to that element. Avoid `div role="button"` unless you also fully implement native button keyboard semantics.
+
+**Repro:** `/gallery/bugs/dialog-custom-trigger-ref`
+**Test:** `tests/playwright/dialog-custom-trigger-ref.spec.ts`

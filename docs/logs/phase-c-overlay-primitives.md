@@ -23,6 +23,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `nested-popover-escape` removes the parent `setDialogOpen(false)` call from the inner popover Escape handler, so Escape closes only the innermost overlay first. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `dialog-initial-focus` removes the `onOpenAutoFocus` override and lets Radix move focus into the dialog by default. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `controlled-dialog-trigger` keeps the dialog controlled but uses `DialogTrigger asChild` for the opener, so Radix can restore focus after Escape. The catalog entry now includes the user's prevention wording.
-- Drill prepared: `dialog-custom-trigger-ref` is intentionally broken and has a failing Playwright test. It demonstrates a custom trigger that is visually button-like but does not behave like a native button for keyboard activation/focus lifecycle.
+- Drill fixed after user diagnosis: `dialog-custom-trigger-ref` renders the custom trigger through the `Button` primitive and forwards Radix `asChild` props, so keyboard activation and focus lifecycle work. The catalog entry now includes the user's prevention wording.
 - Continue overlay primitives after Dialog/Popover: AlertDialog, Sheet/Drawer, Tooltip, DropdownMenu.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.
