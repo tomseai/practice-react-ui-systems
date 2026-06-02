@@ -113,3 +113,24 @@ test("dropdown menu gallery supports keyboard roving focus and selection", async
   await page.keyboard.press("Escape")
   await expect(trigger).toBeFocused()
 })
+
+test("alert dialog gallery focuses the least destructive action and returns focus", async ({
+  page,
+}) => {
+  await page.goto("/gallery/alert-dialogs")
+  await expect(
+    page.getByRole("heading", { name: "Alert dialogs" })
+  ).toBeVisible()
+
+  const trigger = page.getByRole("button", { name: "Close ticket" })
+  await trigger.focus()
+  await page.keyboard.press("Enter")
+
+  const alert = page.getByRole("alertdialog", { name: "Close this ticket?" })
+  await expect(alert).toBeVisible()
+  await expect(page.getByRole("button", { name: "Cancel" })).toBeFocused()
+
+  await page.keyboard.press("Escape")
+  await expect(alert).toBeHidden()
+  await expect(trigger).toBeFocused()
+})

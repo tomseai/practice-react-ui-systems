@@ -8,6 +8,7 @@ import {
   PanelsTopLeft,
   Rows3,
   SlidersHorizontal,
+  TriangleAlert,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -47,6 +48,13 @@ const sections = [
     title: "Dropdown menus",
     description: "Action menus, checked items, and roving focus.",
     icon: Rows3,
+    status: "Started",
+  },
+  {
+    href: "/gallery/alert-dialogs",
+    title: "Alert dialogs",
+    description: "Destructive confirmations and least-destructive focus.",
+    icon: TriangleAlert,
     status: "Started",
   },
 ]
@@ -122,6 +130,12 @@ const bugKatas = [
     href: "/gallery/bugs/dropdown-menu-action-keyboard",
     title: "Dropdown menu action keyboard",
     description: "A menu action looks selectable but breaks arrow key flow.",
+    category: "Overlay",
+  },
+  {
+    href: "/gallery/bugs/dropdown-alertdialog-focus",
+    title: "Dropdown alert dialog focus",
+    description: "A confirmation opened from a menu loses its return target.",
     category: "Overlay",
   },
 ]
