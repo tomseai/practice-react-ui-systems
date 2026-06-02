@@ -104,6 +104,12 @@ const bugKatas = [
     description: "A manually controlled modal loses focus return to its opener.",
     category: "Overlay",
   },
+  {
+    href: "/gallery/bugs/dialog-custom-trigger-ref",
+    title: "Dialog custom trigger ref",
+    description: "A custom trigger does not behave like a native button.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {
