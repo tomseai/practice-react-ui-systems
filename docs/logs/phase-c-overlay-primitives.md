@@ -35,6 +35,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `dialog-custom-trigger-ref` renders the custom trigger through the `Button` primitive and forwards Radix `asChild` props, so keyboard activation and focus lifecycle work. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `dropdown-menu-action-keyboard` replaces the hand-written `div role="menuitem"` with `DropdownMenuItem`, so Radix owns roving focus and Enter selection.
 - Drill fixed after user diagnosis: `dropdown-alertdialog-focus` stores a ref to the stable `Actions` dropdown trigger and restores focus there from `AlertDialogContent.onCloseAutoFocus` after the confirmation closes.
-- Drill prepared: `tooltip-icon-button-name` is intentionally broken and has a failing Playwright test. It demonstrates an icon-only tooltip trigger that relies on tooltip text instead of carrying its own accessible name.
+- Drill fixed after user diagnosis: `tooltip-icon-button-name` gives the icon-only trigger its own `aria-label`, while keeping the tooltip as supplemental visual help.
 - Continue overlay primitives after Dialog/Popover/DropdownMenu/AlertDialog/Tooltip: Sheet/Drawer, HoverCard.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.

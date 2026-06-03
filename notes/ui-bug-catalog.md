@@ -203,3 +203,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/dropdown-alertdialog-focus`
 **Test:** `tests/playwright/dropdown-alertdialog-focus.spec.ts`
+
+### Tooltip text is used as an icon button name
+
+**Symptom:** An icon-only button looks understandable after hover because a tooltip appears, but the button cannot be found or announced by its action name.
+
+**Root cause:** The trigger only rendered an `aria-hidden` icon and relied on `TooltipContent` text for meaning. Tooltip content is not the trigger's accessible name.
+
+**Fix:** Give the icon-only trigger its own durable name with `aria-label="Copy ticket id"` and keep the tooltip as supplemental visual help.
+
+**Prevention:** Every icon-only interactive control needs its own accessible name on the trigger. Do not rely on tooltip text as the primary label.
+
+**Repro:** `/gallery/bugs/tooltip-icon-button-name`
+**Test:** `tests/playwright/tooltip-icon-button-name.spec.ts`

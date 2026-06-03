@@ -38,7 +38,11 @@ export default function TooltipIconButtonNamePage() {
             <div className="flex items-center gap-3 rounded-lg border bg-card p-4">
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label="Copy ticket id"
+                  >
                     <Copy aria-hidden="true" />
                   </Button>
                 </TooltipTrigger>
