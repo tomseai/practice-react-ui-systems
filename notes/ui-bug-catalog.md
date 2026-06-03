@@ -190,3 +190,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/dropdown-menu-action-keyboard`
 **Test:** `tests/playwright/dropdown-menu-action-keyboard.spec.ts`
+
+### Confirmation opened from a dropdown loses focus return
+
+**Symptom:** A confirmation dialog opened from a dropdown action closes correctly, but focus does not return to the durable `Actions` trigger.
+
+**Root cause:** The alert dialog was opened through controlled state from a dropdown menu item, not through a stable `AlertDialogTrigger`. The menu item unmounted when the dropdown closed, so the alert dialog had no durable trigger target for focus restoration.
+
+**Fix:** Keep a ref to the stable dropdown trigger and handle `AlertDialogContent.onCloseAutoFocus` by preventing the default restore and focusing that trigger.
+
+**Prevention:** When one overlay opens another from a transient item, define the close focus target explicitly. Return focus to a durable launcher, not to an item that disappears when the first overlay closes.
+
+**Repro:** `/gallery/bugs/dropdown-alertdialog-focus`
+**Test:** `tests/playwright/dropdown-alertdialog-focus.spec.ts`

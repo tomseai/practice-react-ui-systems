@@ -31,6 +31,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `controlled-dialog-trigger` keeps the dialog controlled but uses `DialogTrigger asChild` for the opener, so Radix can restore focus after Escape. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `dialog-custom-trigger-ref` renders the custom trigger through the `Button` primitive and forwards Radix `asChild` props, so keyboard activation and focus lifecycle work. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `dropdown-menu-action-keyboard` replaces the hand-written `div role="menuitem"` with `DropdownMenuItem`, so Radix owns roving focus and Enter selection.
-- Drill prepared: `dropdown-alertdialog-focus` is intentionally broken and has a failing Playwright test. It demonstrates a controlled confirmation dialog opened from a dropdown item without a stable focus return target.
+- Drill fixed after user diagnosis: `dropdown-alertdialog-focus` stores a ref to the stable `Actions` dropdown trigger and restores focus there from `AlertDialogContent.onCloseAutoFocus` after the confirmation closes.
 - Continue overlay primitives after Dialog/Popover/DropdownMenu/AlertDialog: Sheet/Drawer, Tooltip, HoverCard.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.

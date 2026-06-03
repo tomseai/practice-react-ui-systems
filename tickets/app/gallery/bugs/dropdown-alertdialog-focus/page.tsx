@@ -26,6 +26,7 @@ import {
 
 export default function DropdownAlertDialogFocusPage() {
   const [confirmOpen, setConfirmOpen] = React.useState(false)
+  const actionsTriggerRef = React.useRef<HTMLButtonElement>(null)
 
   return (
     <main className="min-h-dvh bg-background text-foreground">
@@ -52,7 +53,7 @@ export default function DropdownAlertDialogFocusPage() {
           <div className="rounded-lg border bg-card p-4">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline">
+                <Button ref={actionsTriggerRef} variant="outline">
                   <MoreHorizontal data-icon="inline-start" aria-hidden="true" />
                   Actions
                 </Button>
@@ -72,7 +73,12 @@ export default function DropdownAlertDialogFocusPage() {
             </DropdownMenu>
 
             <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-              <AlertDialogContent>
+              <AlertDialogContent
+                onCloseAutoFocus={(event) => {
+                  event.preventDefault()
+                  actionsTriggerRef.current?.focus()
+                }}
+              >
                 <AlertDialogHeader>
                   <AlertDialogTitle>Close this ticket?</AlertDialogTitle>
                   <AlertDialogDescription>
