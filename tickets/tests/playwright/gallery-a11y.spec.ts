@@ -11,6 +11,7 @@ test("gallery routes have no serious or critical axe findings", async ({
     "/gallery/popovers",
     "/gallery/dropdown-menus",
     "/gallery/alert-dialogs",
+    "/gallery/tooltips",
   ]) {
     await page.goto(path)
 

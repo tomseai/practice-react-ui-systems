@@ -9,6 +9,7 @@ import {
   Rows3,
   SlidersHorizontal,
   TriangleAlert,
+  MessageSquareQuote,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -55,6 +56,13 @@ const sections = [
     title: "Alert dialogs",
     description: "Destructive confirmations and least-destructive focus.",
     icon: TriangleAlert,
+    status: "Started",
+  },
+  {
+    href: "/gallery/tooltips",
+    title: "Tooltips",
+    description: "Compact descriptions for icon actions and metadata.",
+    icon: MessageSquareQuote,
     status: "Started",
   },
 ]
@@ -136,6 +144,12 @@ const bugKatas = [
     href: "/gallery/bugs/dropdown-alertdialog-focus",
     title: "Dropdown alert dialog focus",
     description: "A confirmation opened from a menu loses its return target.",
+    category: "Overlay",
+  },
+  {
+    href: "/gallery/bugs/tooltip-icon-button-name",
+    title: "Tooltip icon button name",
+    description: "An icon-only trigger relies on tooltip text for its name.",
     category: "Overlay",
   },
 ]

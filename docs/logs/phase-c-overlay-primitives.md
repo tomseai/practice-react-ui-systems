@@ -12,6 +12,8 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Added `/gallery/dropdown-menus` with action, checkbox, radio, destructive, and icon-trigger menu examples.
 - Added a thin Radix-backed `AlertDialog` wrapper in `components/ui/alert-dialog.tsx`.
 - Added `/gallery/alert-dialogs` with a destructive confirmation story that exercises least-destructive initial focus and focus return.
+- Added a thin Radix-backed `Tooltip` wrapper in `components/ui/tooltip.tsx`.
+- Added `/gallery/tooltips` with icon-action tooltip examples for keyboard focus and hover.
 - Linked Dialogs and Popovers from the gallery index as the first Phase C component stories.
 - Popover story is intentionally a client page so the Radix root, trigger, and content stay in one client-rendered overlay boundary. Splitting this story across the server/client boundary caused hydration mismatch during the first pass.
 
@@ -21,7 +23,8 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Playwright covers keyboard open/close and focus return for the popover story.
 - Playwright covers roving focus and Escape focus return for the dropdown menu story.
 - Playwright covers least-destructive initial focus and Escape focus return for the alert dialog story.
-- Axe coverage now includes `/gallery/dialogs`, `/gallery/popovers`, `/gallery/dropdown-menus`, and `/gallery/alert-dialogs` alongside `/gallery` and `/gallery/forms`.
+- Playwright covers tooltip visibility on keyboard focus and hover.
+- Axe coverage now includes `/gallery/dialogs`, `/gallery/popovers`, `/gallery/dropdown-menus`, `/gallery/alert-dialogs`, and `/gallery/tooltips` alongside `/gallery` and `/gallery/forms`.
 
 ## Open / next
 
@@ -32,5 +35,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `dialog-custom-trigger-ref` renders the custom trigger through the `Button` primitive and forwards Radix `asChild` props, so keyboard activation and focus lifecycle work. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `dropdown-menu-action-keyboard` replaces the hand-written `div role="menuitem"` with `DropdownMenuItem`, so Radix owns roving focus and Enter selection.
 - Drill fixed after user diagnosis: `dropdown-alertdialog-focus` stores a ref to the stable `Actions` dropdown trigger and restores focus there from `AlertDialogContent.onCloseAutoFocus` after the confirmation closes.
-- Continue overlay primitives after Dialog/Popover/DropdownMenu/AlertDialog: Sheet/Drawer, Tooltip, HoverCard.
+- Drill prepared: `tooltip-icon-button-name` is intentionally broken and has a failing Playwright test. It demonstrates an icon-only tooltip trigger that relies on tooltip text instead of carrying its own accessible name.
+- Continue overlay primitives after Dialog/Popover/DropdownMenu/AlertDialog/Tooltip: Sheet/Drawer, HoverCard.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.

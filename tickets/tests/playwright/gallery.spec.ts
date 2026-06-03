@@ -134,3 +134,23 @@ test("alert dialog gallery focuses the least destructive action and returns focu
   await expect(alert).toBeHidden()
   await expect(trigger).toBeFocused()
 })
+
+test("tooltip gallery opens descriptions on keyboard focus and hover", async ({
+  page,
+}) => {
+  await page.goto("/gallery/tooltips")
+  await expect(page.getByRole("heading", { name: "Tooltips" })).toBeVisible()
+
+  const copy = page.getByRole("button", { name: "Copy ticket id" })
+  await copy.focus()
+  await expect(
+    page.getByRole("tooltip", { name: "Copy ticket id" })
+  ).toBeVisible()
+
+  await page.getByRole("button", { name: "Priority information" }).hover()
+  await expect(
+    page.getByRole("tooltip", {
+      name: "Priority is recalculated after each reply",
+    })
+  ).toBeVisible()
+})
