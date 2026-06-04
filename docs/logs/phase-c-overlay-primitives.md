@@ -14,6 +14,8 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Added `/gallery/alert-dialogs` with a destructive confirmation story that exercises least-destructive initial focus and focus return.
 - Added a thin Radix-backed `Tooltip` wrapper in `components/ui/tooltip.tsx`.
 - Added `/gallery/tooltips` with icon-action tooltip examples for keyboard focus and hover.
+- Added a thin Radix-backed `HoverCard` wrapper in `components/ui/hover-card.tsx`.
+- Added `/gallery/hover-cards` with a customer preview story that opens from keyboard focus.
 - Added a thin Radix-backed `Sheet` wrapper in `components/ui/sheet.tsx`.
 - Added `/gallery/sheets` with a basic side-panel story for right-side drawer focus and actions.
 - Linked Dialogs and Popovers from the gallery index as the first Phase C component stories.
@@ -27,8 +29,9 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Playwright covers roving focus and Escape focus return for the dropdown menu story.
 - Playwright covers least-destructive initial focus and Escape focus return for the alert dialog story.
 - Playwright covers tooltip visibility on keyboard focus and hover.
+- Playwright covers HoverCard preview visibility on keyboard focus.
 - Playwright covers keyboard open/close and focus return for the sheet story.
-- Axe coverage now includes `/gallery/dialogs`, `/gallery/popovers`, `/gallery/dropdown-menus`, `/gallery/alert-dialogs`, `/gallery/tooltips`, and `/gallery/sheets` alongside `/gallery` and `/gallery/forms`.
+- Axe coverage now includes `/gallery/dialogs`, `/gallery/popovers`, `/gallery/dropdown-menus`, `/gallery/alert-dialogs`, `/gallery/tooltips`, `/gallery/hover-cards`, and `/gallery/sheets` alongside `/gallery` and `/gallery/forms`.
 
 ## Open / next
 
@@ -41,5 +44,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `dropdown-alertdialog-focus` stores a ref to the stable `Actions` dropdown trigger and restores focus there from `AlertDialogContent.onCloseAutoFocus` after the confirmation closes.
 - Drill fixed after user diagnosis: `tooltip-icon-button-name` gives the icon-only trigger its own `aria-label`, while keeping the tooltip as supplemental visual help.
 - Drill fixed during process correction: `sheet-mobile-scroll` replaces `SheetContent` overflow clipping with vertical overflow scrolling, so a long mobile drawer can reach its footer actions. This was split out of a previous combined prepare+fix commit to restore the intended drill history.
-- Continue overlay primitives after Dialog/Popover/DropdownMenu/AlertDialog/Tooltip/Sheet: HoverCard, or another overlay composition drill.
+- Drill prepared, awaiting user diagnosis: `hovercard-keyboard-access` reproduces a mouse-only customer preview whose card never opens from keyboard focus.
+- Next: user diagnosis for `hovercard-keyboard-access` before any fix.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.

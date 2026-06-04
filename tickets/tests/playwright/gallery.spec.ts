@@ -173,3 +173,16 @@ test("sheet gallery supports keyboard open close and focus return", async ({
   await expect(sheet).toBeHidden()
   await expect(trigger).toBeFocused()
 })
+
+test("hover card gallery opens rich preview on keyboard focus", async ({
+  page,
+}) => {
+  await page.goto("/gallery/hover-cards")
+  await expect(page.getByRole("heading", { name: "Hover cards" })).toBeVisible()
+
+  const trigger = page.getByRole("button", { name: "Ada Lovelace" })
+  await trigger.focus()
+
+  await expect(trigger).toBeFocused()
+  await expect(page.getByText("VIP customer")).toBeVisible()
+})

@@ -11,6 +11,7 @@ import {
   SlidersHorizontal,
   TriangleAlert,
   MessageSquareQuote,
+  ContactRound,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -64,6 +65,13 @@ const sections = [
     title: "Tooltips",
     description: "Compact descriptions for icon actions and metadata.",
     icon: MessageSquareQuote,
+    status: "Started",
+  },
+  {
+    href: "/gallery/hover-cards",
+    title: "Hover cards",
+    description: "Rich previews that must still work from keyboard focus.",
+    icon: ContactRound,
     status: "Started",
   },
   {
@@ -164,6 +172,12 @@ const bugKatas = [
     href: "/gallery/bugs/sheet-mobile-scroll",
     title: "Sheet mobile scroll",
     description: "A long side panel hides its bottom action on mobile.",
+    category: "Overlay",
+  },
+  {
+    href: "/gallery/bugs/hovercard-keyboard-access",
+    title: "HoverCard keyboard access",
+    description: "A mouse-only preview never opens from keyboard focus.",
     category: "Overlay",
   },
 ]
