@@ -68,7 +68,7 @@ function SheetContent({
       <DialogPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          "fixed z-50 grid gap-4 overflow-hidden bg-background p-6 shadow-lg outline-none",
+          "fixed z-50 grid gap-4 overflow-y-auto bg-background p-6 shadow-lg outline-none",
           "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
           sheetSides[side],
           className

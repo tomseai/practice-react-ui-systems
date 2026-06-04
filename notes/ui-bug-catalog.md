@@ -216,3 +216,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/tooltip-icon-button-name`
 **Test:** `tests/playwright/tooltip-icon-button-name.spec.ts`
+
+### Long sheet content is clipped on mobile
+
+**Symptom:** A long side drawer opens on a short mobile viewport, but the bottom actions are clipped below the visible area. Scrolling does not bring `Save triage` into view.
+
+**Root cause:** `SheetContent` used `overflow-hidden` while also constraining right/left sheets to `h-dvh`. The sheet stayed inside the viewport, but its overflowing children were clipped instead of becoming reachable through an internal scroll container.
+
+**Fix:** Change the sheet content overflow behavior from clipping to vertical scrolling with `overflow-y-auto`.
+
+**Prevention:** If a sheet/drawer has a viewport-bound height, do not hide overflow on the drawer body. Make the drawer content, or a deliberate inner body region, the scroll container so long mobile forms can still reach their footer actions.
+
+**Repro:** `/gallery/bugs/sheet-mobile-scroll`
+**Test:** `tests/playwright/sheet-mobile-scroll.spec.ts`

@@ -40,6 +40,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `dropdown-menu-action-keyboard` replaces the hand-written `div role="menuitem"` with `DropdownMenuItem`, so Radix owns roving focus and Enter selection.
 - Drill fixed after user diagnosis: `dropdown-alertdialog-focus` stores a ref to the stable `Actions` dropdown trigger and restores focus there from `AlertDialogContent.onCloseAutoFocus` after the confirmation closes.
 - Drill fixed after user diagnosis: `tooltip-icon-button-name` gives the icon-only trigger its own `aria-label`, while keeping the tooltip as supplemental visual help.
-- Drill prepared: `sheet-mobile-scroll` is intentionally broken and has a failing Playwright test. It demonstrates a long mobile drawer whose footer actions are clipped because the viewport-bound sheet hides overflow.
-- Continue after user diagnosis for `sheet-mobile-scroll`; expected fix area is the sheet scroll container behavior.
+- Drill fixed during process correction: `sheet-mobile-scroll` replaces `SheetContent` overflow clipping with vertical overflow scrolling, so a long mobile drawer can reach its footer actions. This was split out of a previous combined prepare+fix commit to restore the intended drill history.
+- Continue overlay primitives after Dialog/Popover/DropdownMenu/AlertDialog/Tooltip/Sheet: HoverCard, or another overlay composition drill.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.
