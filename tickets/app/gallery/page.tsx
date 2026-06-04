@@ -180,6 +180,12 @@ const bugKatas = [
     description: "A mouse-only preview never opens from keyboard focus.",
     category: "Overlay",
   },
+  {
+    href: "/gallery/bugs/dropdown-clipped-overflow",
+    title: "Dropdown clipped overflow",
+    description: "A row menu is cut off by an overflow-hidden parent.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {
