@@ -5,6 +5,7 @@ import {
   Bug,
   FlaskConical,
   MousePointerClick,
+  PanelRightOpen,
   PanelsTopLeft,
   Rows3,
   SlidersHorizontal,
@@ -63,6 +64,13 @@ const sections = [
     title: "Tooltips",
     description: "Compact descriptions for icon actions and metadata.",
     icon: MessageSquareQuote,
+    status: "Started",
+  },
+  {
+    href: "/gallery/sheets",
+    title: "Sheets",
+    description: "Side panels, mobile scroll, and focus restoration.",
+    icon: PanelRightOpen,
     status: "Started",
   },
 ]
@@ -150,6 +158,12 @@ const bugKatas = [
     href: "/gallery/bugs/tooltip-icon-button-name",
     title: "Tooltip icon button name",
     description: "An icon-only trigger relies on tooltip text for its name.",
+    category: "Overlay",
+  },
+  {
+    href: "/gallery/bugs/sheet-mobile-scroll",
+    title: "Sheet mobile scroll",
+    description: "A long side panel hides its bottom action on mobile.",
     category: "Overlay",
   },
 ]

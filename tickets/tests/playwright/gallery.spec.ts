@@ -154,3 +154,22 @@ test("tooltip gallery opens descriptions on keyboard focus and hover", async ({
     })
   ).toBeVisible()
 })
+
+test("sheet gallery supports keyboard open close and focus return", async ({
+  page,
+}) => {
+  await page.goto("/gallery/sheets")
+  await expect(page.getByRole("heading", { name: "Sheets" })).toBeVisible()
+
+  const trigger = page.getByRole("button", { name: "Open panel" })
+  await trigger.focus()
+  await page.keyboard.press("Enter")
+
+  const sheet = page.getByRole("dialog", { name: "Edit triage" })
+  await expect(sheet).toBeVisible()
+  await expect(page.getByRole("textbox", { name: "Owner" })).toBeFocused()
+
+  await page.keyboard.press("Escape")
+  await expect(sheet).toBeHidden()
+  await expect(trigger).toBeFocused()
+})
