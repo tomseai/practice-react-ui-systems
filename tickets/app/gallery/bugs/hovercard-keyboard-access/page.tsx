@@ -35,6 +35,8 @@ export default function HoverCardKeyboardAccessPage() {
             <Button
               type="button"
               variant="outline"
+              onFocus={() => setOpen(true)}
+              onBlur={() => setOpen(false)}
               onMouseEnter={() => setOpen(true)}
               onMouseLeave={() => setOpen(false)}
             >

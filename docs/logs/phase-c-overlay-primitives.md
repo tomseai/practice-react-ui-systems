@@ -44,6 +44,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `dropdown-alertdialog-focus` stores a ref to the stable `Actions` dropdown trigger and restores focus there from `AlertDialogContent.onCloseAutoFocus` after the confirmation closes.
 - Drill fixed after user diagnosis: `tooltip-icon-button-name` gives the icon-only trigger its own `aria-label`, while keeping the tooltip as supplemental visual help.
 - Drill fixed during process correction: `sheet-mobile-scroll` replaces `SheetContent` overflow clipping with vertical overflow scrolling, so a long mobile drawer can reach its footer actions. This was split out of a previous combined prepare+fix commit to restore the intended drill history.
-- Drill prepared, awaiting user diagnosis: `hovercard-keyboard-access` reproduces a mouse-only customer preview whose card never opens from keyboard focus.
-- Next: user diagnosis for `hovercard-keyboard-access` before any fix.
+- Drill fixed after concrete user direction: `hovercard-keyboard-access` pairs the mouse-only preview handlers with `onFocus` and `onBlur`, so the customer preview opens from keyboard focus.
+- Next: continue Phase C with another overlay composition drill.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.

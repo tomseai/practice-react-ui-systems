@@ -229,3 +229,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/sheet-mobile-scroll`
 **Test:** `tests/playwright/sheet-mobile-scroll.spec.ts`
+
+### HoverCard preview is invisible to keyboard users
+
+**Symptom:** The customer preview opens with a mouse hover, but focusing the same trigger from the keyboard does not reveal the preview.
+
+**Root cause:** The preview state was controlled only by pointer handlers: `onMouseEnter` opened it and `onMouseLeave` closed it. Keyboard focus never changed the `open` state.
+
+**Fix:** Mirror the pointer behavior with focus handlers on the trigger: `onFocus` opens the preview and `onBlur` closes it.
+
+**Prevention:** If we manually control a hover-style preview, pair the mouse handlers with focus and blur handlers so keyboard users can reach the same information.
+
+**Repro:** `/gallery/bugs/hovercard-keyboard-access`
+**Test:** `tests/playwright/hovercard-keyboard-access.spec.ts`
