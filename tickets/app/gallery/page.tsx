@@ -216,6 +216,12 @@ const bugKatas = [
     description: "An open popover stays behind after its trigger moves.",
     category: "Overlay",
   },
+  {
+    href: "/gallery/bugs/dialog-scroll-lock-leak",
+    title: "Dialog scroll lock leak",
+    description: "A closed modal leaves the body scroll lock behind.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {
