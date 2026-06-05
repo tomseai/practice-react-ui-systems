@@ -210,6 +210,12 @@ const bugKatas = [
     description: "A visible tooltip intercepts clicks meant for its action.",
     category: "Overlay",
   },
+  {
+    href: "/gallery/bugs/popover-anchor-stale-position",
+    title: "Popover stale anchor",
+    description: "An open popover stays behind after its trigger moves.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {
