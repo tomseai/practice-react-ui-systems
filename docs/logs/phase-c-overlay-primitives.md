@@ -46,6 +46,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed during process correction: `sheet-mobile-scroll` replaces `SheetContent` overflow clipping with vertical overflow scrolling, so a long mobile drawer can reach its footer actions. This was split out of a previous combined prepare+fix commit to restore the intended drill history.
 - Drill fixed after concrete user direction: `hovercard-keyboard-access` pairs the mouse-only preview handlers with `onFocus` and `onBlur`, so the customer preview opens from keyboard focus.
 - Drill fixed after user diagnosis: `dropdown-clipped-overflow` moves the menu content outside the `overflow-hidden` row into a positioned wrapper, so the lower menu item is hit-testable.
-- Drill prepared, awaiting user diagnosis: `stale-tooltip-after-action` reproduces a tooltip that remains open after the copy action replaces its trigger with a copied status.
-- Next: user diagnosis for `stale-tooltip-after-action` before any fix.
+- Drill fixed after user diagnosis: `stale-tooltip-after-action` closes the controlled tooltip state before replacing the Copy trigger with the copied status.
+- Next: continue Phase C with another overlay composition drill.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.

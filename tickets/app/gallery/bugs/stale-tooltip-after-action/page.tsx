@@ -52,7 +52,7 @@ export default function StaleTooltipAfterActionPage() {
                   onMouseEnter={() => setTooltipOpen(true)}
                   onMouseLeave={() => setTooltipOpen(false)}
                   onClick={() => {
-                    setTooltipOpen(true)
+                    setTooltipOpen(false)
                     setCopied(true)
                   }}
                 >

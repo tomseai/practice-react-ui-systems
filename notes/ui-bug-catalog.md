@@ -255,3 +255,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/dropdown-clipped-overflow`
 **Test:** `tests/playwright/dropdown-clipped-overflow.spec.ts`
+
+### Tooltip remains visible after its trigger changes
+
+**Symptom:** A tooltip opens over a Copy action. Clicking the action replaces the trigger with a `Copied` status, but the old `Copy ticket id` tooltip stays visible.
+
+**Root cause:** The click handler explicitly kept the controlled tooltip state open with `setTooltipOpen(true)` while also replacing the trigger with `setCopied(true)`. The trigger disappeared, but the tooltip state was still `true`.
+
+**Fix:** Close the tooltip in the same action that replaces the trigger: call `setTooltipOpen(false)` before setting the copied state.
+
+**Prevention:** Any action that removes or replaces a tooltip trigger should also clear controlled tooltip state. Do not preserve an overlay whose anchor is no longer present.
+
+**Repro:** `/gallery/bugs/stale-tooltip-after-action`
+**Test:** `tests/playwright/stale-tooltip-after-action.spec.ts`
