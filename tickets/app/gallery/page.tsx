@@ -204,6 +204,12 @@ const bugKatas = [
     description: "A background tooltip appears above a modal dialog.",
     category: "Overlay",
   },
+  {
+    href: "/gallery/bugs/tooltip-pointer-events-block-click",
+    title: "Tooltip pointer events",
+    description: "A visible tooltip intercepts clicks meant for its action.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {
