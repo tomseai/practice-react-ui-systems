@@ -198,6 +198,12 @@ const bugKatas = [
     description: "A parent dialog closes when a portaled popover is clicked.",
     category: "Overlay",
   },
+  {
+    href: "/gallery/bugs/overlay-z-index-order",
+    title: "Overlay z-index order",
+    description: "A background tooltip appears above a modal dialog.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {

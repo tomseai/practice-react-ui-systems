@@ -48,5 +48,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `dropdown-clipped-overflow` moves the menu content outside the `overflow-hidden` row into a positioned wrapper, so the lower menu item is hit-testable.
 - Drill fixed after user diagnosis: `stale-tooltip-after-action` closes the controlled tooltip state before replacing the Copy trigger with the copied status.
 - Drill fixed after user diagnosis: `outside-click-nested-overlay` treats the portaled popover root as part of the internal overlay tree before closing on document `pointerdown`.
-- Next: continue Phase C with another overlay composition drill.
+- Drill prepared, awaiting user diagnosis: `overlay-z-index-order` reproduces a background tooltip with a higher z-index than a modal dialog, so the dialog panel is not the topmost hit-test target.
+- Next: user diagnosis for `overlay-z-index-order` before any fix.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.
