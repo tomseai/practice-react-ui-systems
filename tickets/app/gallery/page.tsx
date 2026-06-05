@@ -186,6 +186,12 @@ const bugKatas = [
     description: "A row menu is cut off by an overflow-hidden parent.",
     category: "Overlay",
   },
+  {
+    href: "/gallery/bugs/stale-tooltip-after-action",
+    title: "Stale tooltip after action",
+    description: "A tooltip stays visible after its trigger changes.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {
