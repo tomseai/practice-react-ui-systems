@@ -268,3 +268,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/stale-tooltip-after-action`
 **Test:** `tests/playwright/stale-tooltip-after-action.spec.ts`
+
+### Outside-click handler closes a parent dialog when a nested portaled overlay is clicked
+
+**Symptom:** A popover opens from inside a dialog. Clicking a popover option applies the filter, but the parent dialog closes as if the click happened outside the dialog.
+
+**Root cause:** The manual document-level `pointerdown` handler only checked `dialogRef.current.contains(target)`. The popover was portaled to `document.body`, so it was logically nested in the dialog flow but not a DOM descendant of the dialog node.
+
+**Fix:** Track the portaled popover root with a ref and treat clicks inside either the dialog or the popover as internal overlay clicks. Only close the dialog when the target is outside both refs.
+
+**Prevention:** Outside-click logic for composed overlays must include every active overlay root, especially portaled children. A click handler's `preventDefault()` is too late for a document `pointerdown` outside detector.
+
+**Repro:** `/gallery/bugs/outside-click-nested-overlay`
+**Test:** `tests/playwright/outside-click-nested-overlay.spec.ts`

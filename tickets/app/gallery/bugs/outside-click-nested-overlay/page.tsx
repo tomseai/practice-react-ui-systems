@@ -12,6 +12,7 @@ export default function OutsideClickNestedOverlayPage() {
   const [popoverOpen, setPopoverOpen] = React.useState(false)
   const [status, setStatus] = React.useState("No filter selected")
   const dialogRef = React.useRef<HTMLDivElement>(null)
+  const popoverRef = React.useRef<HTMLDivElement>(null)
 
   React.useEffect(() => {
     if (!dialogOpen) {
@@ -21,11 +22,14 @@ export default function OutsideClickNestedOverlayPage() {
     function handlePointerDown(event: PointerEvent) {
       const target = event.target
 
-      if (
-        target instanceof Node &&
-        dialogRef.current &&
-        !dialogRef.current.contains(target)
-      ) {
+      if (!(target instanceof Node)) {
+        return
+      }
+
+      const isInsideDialog = dialogRef.current?.contains(target) ?? false
+      const isInsidePopover = popoverRef.current?.contains(target) ?? false
+
+      if (!isInsideDialog && !isInsidePopover) {
         setPopoverOpen(false)
         setDialogOpen(false)
       }
@@ -115,6 +119,7 @@ export default function OutsideClickNestedOverlayPage() {
       {typeof document !== "undefined" && popoverOpen
         ? createPortal(
             <div
+              ref={popoverRef}
               role="dialog"
               aria-label="Priority filters"
               className="fixed top-[calc(50%+1.5rem)] left-[calc(50%-14rem)] z-[60] grid w-56 gap-2 rounded-md border bg-popover p-3 text-popover-foreground shadow-md"
