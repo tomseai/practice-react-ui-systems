@@ -44,7 +44,7 @@ export default function OverlayZIndexOrderPage() {
       <div
         role="tooltip"
         data-testid="background-tooltip"
-        className="fixed top-1/2 left-1/2 z-[70] inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-md border bg-popover px-3 py-2 text-sm font-medium text-popover-foreground shadow-lg"
+        className="fixed top-1/2 left-1/2 z-40 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-md border bg-popover px-3 py-2 text-sm font-medium text-popover-foreground shadow-lg"
       >
         <Info data-icon="inline-start" aria-hidden="true" />
         Background hint

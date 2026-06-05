@@ -281,3 +281,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/outside-click-nested-overlay`
 **Test:** `tests/playwright/outside-click-nested-overlay.spec.ts`
+
+### Background tooltip appears above a modal dialog
+
+**Symptom:** Opening a modal dialog while a background tooltip is visible leaves the tooltip as the topmost hit-test target over the dialog.
+
+**Root cause:** The tooltip used `z-[70]`, which placed it above the modal layer using `z-50`.
+
+**Fix:** Lower the background tooltip to `z-40` so the modal overlay and dialog panel sit above it once the dialog opens.
+
+**Prevention:** Keep overlay layers ordered by interaction priority: modal dialogs should sit above transient background hints. A focused Playwright hit-test at the dialog center catches accidental layer inversions.
+
+**Repro:** `/gallery/bugs/overlay-z-index-order`
+**Test:** `tests/playwright/overlay-z-index-order.spec.ts`
