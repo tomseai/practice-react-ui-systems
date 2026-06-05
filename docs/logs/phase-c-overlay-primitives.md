@@ -47,5 +47,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after concrete user direction: `hovercard-keyboard-access` pairs the mouse-only preview handlers with `onFocus` and `onBlur`, so the customer preview opens from keyboard focus.
 - Drill fixed after user diagnosis: `dropdown-clipped-overflow` moves the menu content outside the `overflow-hidden` row into a positioned wrapper, so the lower menu item is hit-testable.
 - Drill fixed after user diagnosis: `stale-tooltip-after-action` closes the controlled tooltip state before replacing the Copy trigger with the copied status.
-- Next: continue Phase C with another overlay composition drill.
+- Drill prepared, awaiting user diagnosis: `outside-click-nested-overlay` reproduces a parent dialog whose manual outside-click handler closes it when a portaled child popover option is clicked.
+- Next: user diagnosis for `outside-click-nested-overlay` before any fix.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.

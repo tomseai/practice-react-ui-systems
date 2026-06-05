@@ -192,6 +192,12 @@ const bugKatas = [
     description: "A tooltip stays visible after its trigger changes.",
     category: "Overlay",
   },
+  {
+    href: "/gallery/bugs/outside-click-nested-overlay",
+    title: "Outside-click nested overlay",
+    description: "A parent dialog closes when a portaled popover is clicked.",
+    category: "Overlay",
+  },
 ]
 
 export default function GalleryPage() {
