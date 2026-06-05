@@ -38,34 +38,36 @@ export default function DropdownClippedOverflowPage() {
           <h2 id="clipped-menu-drill" className="text-lg font-semibold">
             Ticket row
           </h2>
-          <div
-            data-testid="clipped-panel"
-            className="relative h-28 overflow-hidden rounded-lg border bg-card p-4"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0 space-y-1">
-                <h3 className="font-medium">Refund retry failed</h3>
-                <p className="truncate text-sm text-muted-foreground">
-                  Parent row clips overflow to keep long ticket summaries tidy.
-                </p>
+          <div className="relative">
+            <div
+              data-testid="clipped-panel"
+              className="h-28 overflow-hidden rounded-lg border bg-card p-4"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0 space-y-1">
+                  <h3 className="font-medium">Refund retry failed</h3>
+                  <p className="truncate text-sm text-muted-foreground">
+                    Parent row clips overflow to keep long ticket summaries tidy.
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  aria-haspopup="menu"
+                  aria-expanded={open}
+                  onClick={() => setOpen((current) => !current)}
+                >
+                  <MoreHorizontal data-icon="inline-start" aria-hidden="true" />
+                  Actions
+                </Button>
               </div>
-              <Button
-                type="button"
-                variant="outline"
-                aria-haspopup="menu"
-                aria-expanded={open}
-                onClick={() => setOpen((current) => !current)}
-              >
-                <MoreHorizontal data-icon="inline-start" aria-hidden="true" />
-                Actions
-              </Button>
             </div>
 
             {open ? (
               <div
                 role="menu"
                 aria-label="Ticket actions"
-                className="absolute top-16 right-4 z-10 w-56 rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
+                className="absolute top-16 right-4 z-20 w-56 rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
               >
                 {actions.map((action) => (
                   <button

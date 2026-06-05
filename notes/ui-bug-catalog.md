@@ -242,3 +242,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/hovercard-keyboard-access`
 **Test:** `tests/playwright/hovercard-keyboard-access.spec.ts`
+
+### Dropdown menu is clipped by an overflow-hidden parent
+
+**Symptom:** A row action menu opens, but the lower actions are visually cut off and cannot be hit-tested because the row container clips overflow.
+
+**Root cause:** The menu content was rendered inline inside the same `overflow-hidden` ticket row that clips long row content. The menu's DOM box existed, but the browser clipped its painted and hit-testable area to the parent.
+
+**Fix:** Keep the row content clipped, but move the menu content outside the `overflow-hidden` element into a surrounding positioned wrapper so the overlay can extend beyond the row.
+
+**Prevention:** Do not render overlay content inside scroll or clipping containers unless clipping is intentional. Put floating menus in a portal or at least outside the clipped element.
+
+**Repro:** `/gallery/bugs/dropdown-clipped-overflow`
+**Test:** `tests/playwright/dropdown-clipped-overflow.spec.ts`
