@@ -307,3 +307,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/popover-anchor-stale-position`
 **Test:** `tests/playwright/popover-anchor-stale-position.spec.ts`
+
+### Visible tooltip intercepts clicks meant for its trigger
+
+**Symptom:** A visible tooltip covers the `Download report` action, so the topmost hit-test target at the button center is the tooltip instead of the button.
+
+**Root cause:** The tooltip was absolutely positioned over the trigger with `inset: 0`, a higher stacking layer, and `pointerEvents: "auto"`.
+
+**Fix:** Keep the tooltip visible but set `pointerEvents: "none"` so pointer hit-testing passes through to the trigger action.
+
+**Prevention:** Tooltip content should supplement a trigger, not intercept interaction with it. Focused Playwright hit-tests can catch overlays that accidentally become the topmost pointer target over their trigger.
+
+**Repro:** `/gallery/bugs/tooltip-pointer-events-block-click`
+**Test:** `tests/playwright/tooltip-pointer-events-block-click.spec.ts`

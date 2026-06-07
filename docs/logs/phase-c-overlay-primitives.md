@@ -49,7 +49,7 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `stale-tooltip-after-action` closes the controlled tooltip state before replacing the Copy trigger with the copied status.
 - Drill fixed after user diagnosis: `outside-click-nested-overlay` treats the portaled popover root as part of the internal overlay tree before closing on document `pointerdown`.
 - Drill fixed after user diagnosis: `overlay-z-index-order` lowers the background tooltip from `z-[70]` to `z-40`, so the modal `z-50` layer stays above transient background hints.
-- Drill prepared, awaiting user diagnosis: `tooltip-pointer-events-block-click` reproduces a visible tooltip that intercepts pointer clicks meant for its trigger action.
+- Drill fixed after concrete user direction: `tooltip-pointer-events-block-click` sets the visible tooltip to `pointerEvents: "none"`, so pointer hit-testing reaches the trigger action.
 - Drill fixed after user diagnosis: `popover-anchor-stale-position` moves the expandable details after the filter trigger/popover area, so expanding details no longer moves the active anchor.
 - Drill prepared, awaiting user diagnosis: `dialog-scroll-lock-leak` reproduces a modal that leaves `document.body.style.overflow = "hidden"` after close.
 - Next: user diagnosis for the remaining prepared Phase C batch drills before any fix.

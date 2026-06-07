@@ -45,7 +45,7 @@ export default function TooltipPointerEventsBlockClickPage() {
               <div
                 role="tooltip"
                 data-testid="blocking-tooltip"
-                style={{ inset: 0, pointerEvents: "auto", zIndex: 20 }}
+                style={{ inset: 0, pointerEvents: "none", zIndex: 20 }}
                 className="absolute inline-flex items-center justify-center gap-1.5 rounded-lg bg-foreground px-3 text-sm font-medium text-background shadow-md"
               >
                 <Info className="size-4" aria-hidden="true" />
