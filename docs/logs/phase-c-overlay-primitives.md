@@ -51,7 +51,7 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `overlay-z-index-order` lowers the background tooltip from `z-[70]` to `z-40`, so the modal `z-50` layer stays above transient background hints.
 - Drill fixed after concrete user direction: `tooltip-pointer-events-block-click` sets the visible tooltip to `pointerEvents: "none"`, so pointer hit-testing reaches the trigger action.
 - Drill fixed after user diagnosis: `popover-anchor-stale-position` moves the expandable details after the filter trigger/popover area, so expanding details no longer moves the active anchor.
-- Drill prepared, awaiting user diagnosis: `dialog-scroll-lock-leak` reproduces a modal that leaves `document.body.style.overflow = "hidden"` after close.
+- Drill fixed after user diagnosis: `dialog-scroll-lock-leak` stores the previous `body.style.overflow` and restores it from the effect cleanup when the modal closes.
 - Drill prepare corrected after user feedback: `dialog-scroll-lock-leak` now includes an explicit long-page sentinel, and the focused spec first proves the page can scroll before opening the modal.
-- Next: user diagnosis for the remaining prepared Phase C batch drills before any fix.
+- Next: continue Phase C with another overlay composition drill.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.

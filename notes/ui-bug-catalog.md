@@ -320,3 +320,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/tooltip-pointer-events-block-click`
 **Test:** `tests/playwright/tooltip-pointer-events-block-click.spec.ts`
+
+### Dialog leaves body scroll locked after close
+
+**Symptom:** A modal opens from a long page and locks body scrolling, but after closing the modal the page still cannot scroll because `document.body.style.overflow` remains `hidden`.
+
+**Root cause:** The effect only handled the open branch: when `dialogOpen` was true it set `document.body.style.overflow = "hidden"`, but it returned early when the dialog was closed and never restored the previous overflow value.
+
+**Fix:** Store the previous inline `body.style.overflow` value when the dialog opens and restore it from the effect cleanup when the dialog closes or unmounts.
+
+**Prevention:** Global DOM side effects in React effects need symmetric cleanup. For scroll locking, prefer a shared overlay primitive or reusable scroll-lock helper that preserves prior state and handles nested locks deliberately.
+
+**Repro:** `/gallery/bugs/dialog-scroll-lock-leak`
+**Test:** `tests/playwright/dialog-scroll-lock-leak.spec.ts`
