@@ -32,7 +32,7 @@ export default function PopoverAnchorStalePositionPage() {
           <h2 id="popover-anchor-drill" className="text-lg font-semibold">
             Ticket list
           </h2>
-          <div className="relative min-h-96 space-y-4 rounded-lg border bg-card p-4">
+          <div className="relative flex min-h-96 flex-col items-start gap-4 rounded-lg border bg-card p-4">
             <Button
               type="button"
               variant="outline"
@@ -41,13 +41,6 @@ export default function PopoverAnchorStalePositionPage() {
               <Rows3 data-icon="inline-start" aria-hidden="true" />
               {expanded ? "Collapse details" : "Expand details"}
             </Button>
-
-            {expanded ? (
-              <div className="rounded-md border bg-muted p-4 text-sm leading-6 text-muted-foreground">
-                Extra ticket metadata appears above the filter trigger and
-                pushes the trigger down in the layout.
-              </div>
-            ) : null}
 
             <Button
               type="button"
@@ -65,13 +58,20 @@ export default function PopoverAnchorStalePositionPage() {
                 role="dialog"
                 aria-label="Ticket filters"
                 data-testid="filter-popover"
-                className="absolute top-24 left-4 z-50 grid w-64 gap-2 rounded-md border bg-popover p-3 text-sm text-popover-foreground shadow-md"
+                className="absolute top-[6.5rem] left-4 z-50 grid w-64 gap-2 rounded-md border bg-popover p-3 text-sm text-popover-foreground shadow-md"
               >
                 <span className="font-medium">Priority</span>
                 <label className="flex items-center gap-2">
                   <input type="checkbox" />
                   High priority only
                 </label>
+              </div>
+            ) : null}
+
+            {expanded ? (
+              <div className="rounded-md border bg-muted p-4 text-sm leading-6 text-muted-foreground">
+                Extra ticket metadata appears after the filter trigger so it
+                does not move the active popover anchor.
               </div>
             ) : null}
           </div>

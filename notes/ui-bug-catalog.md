@@ -294,3 +294,16 @@ Primary artifact for the project. Fill continuously during Phases A-E and distil
 
 **Repro:** `/gallery/bugs/overlay-z-index-order`
 **Test:** `tests/playwright/overlay-z-index-order.spec.ts`
+
+### Open popover drifts after layout above its trigger changes
+
+**Symptom:** A filter popover is opened, then expanding extra details moves the filter trigger down while the already-open popover stays at its old visual position.
+
+**Root cause:** The expandable details block was rendered above the filter trigger, so toggling it changed the trigger's layout position while the popover stayed at a fixed absolute top offset.
+
+**Fix:** Move the expandable details after the trigger/popover area so the active trigger keeps a stable position, and align the popover offset to sit below that trigger.
+
+**Prevention:** Avoid inserting layout-changing content above an active overlay trigger. If content must appear above the trigger, the overlay position needs to be recomputed from the trigger geometry after the layout change.
+
+**Repro:** `/gallery/bugs/popover-anchor-stale-position`
+**Test:** `tests/playwright/popover-anchor-stale-position.spec.ts`
