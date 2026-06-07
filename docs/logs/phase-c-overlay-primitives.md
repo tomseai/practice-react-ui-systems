@@ -52,5 +52,6 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after concrete user direction: `tooltip-pointer-events-block-click` sets the visible tooltip to `pointerEvents: "none"`, so pointer hit-testing reaches the trigger action.
 - Drill fixed after user diagnosis: `popover-anchor-stale-position` moves the expandable details after the filter trigger/popover area, so expanding details no longer moves the active anchor.
 - Drill prepared, awaiting user diagnosis: `dialog-scroll-lock-leak` reproduces a modal that leaves `document.body.style.overflow = "hidden"` after close.
+- Drill prepare corrected after user feedback: `dialog-scroll-lock-leak` now includes an explicit long-page sentinel, and the focused spec first proves the page can scroll before opening the modal.
 - Next: user diagnosis for the remaining prepared Phase C batch drills before any fix.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.

@@ -18,7 +18,7 @@ export default function DialogScrollLockLeakPage() {
   }, [dialogOpen])
 
   return (
-    <main className="min-h-[140dvh] bg-background text-foreground">
+    <main className="min-h-dvh bg-background text-foreground">
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-6 py-8 sm:px-8 lg:px-10">
         <header className="space-y-2 border-b pb-6">
           <Button variant="ghost" size="sm" asChild>
@@ -47,7 +47,14 @@ export default function DialogScrollLockLeakPage() {
             </Button>
           </div>
 
-          <div className="h-96 rounded-lg border bg-muted" aria-hidden="true" />
+          <div className="grid min-h-[125dvh] content-end rounded-lg border bg-muted p-4">
+            <p
+              data-testid="scroll-bottom-sentinel"
+              className="text-sm text-muted-foreground"
+            >
+              End of the long ticket page
+            </p>
+          </div>
         </section>
       </div>
 
