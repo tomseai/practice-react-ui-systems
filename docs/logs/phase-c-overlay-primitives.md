@@ -1,6 +1,6 @@
 # Phase C - Overlay Primitives
 
-Status: **in progress** - started 2026-06-01 on `main`.
+Status: **done** - started 2026-06-01 on `main`, closed 2026-06-13.
 
 ## What landed
 
@@ -33,7 +33,7 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Playwright covers keyboard open/close and focus return for the sheet story.
 - Axe coverage now includes `/gallery/dialogs`, `/gallery/popovers`, `/gallery/dropdown-menus`, `/gallery/alert-dialogs`, `/gallery/tooltips`, `/gallery/hover-cards`, and `/gallery/sheets` alongside `/gallery` and `/gallery/forms`.
 
-## Open / next
+## Drill log
 
 - Drill fixed after user diagnosis: `dialog-focus-return` removes the `onCloseAutoFocus` override and lets Radix restore focus to `DialogTrigger` by default. The catalog entry now includes the user's prevention wording.
 - Drill fixed after user diagnosis: `nested-popover-escape` removes the parent `setDialogOpen(false)` call from the inner popover Escape handler, so Escape closes only the innermost overlay first. The catalog entry now includes the user's prevention wording.
@@ -53,5 +53,10 @@ Status: **in progress** - started 2026-06-01 on `main`.
 - Drill fixed after user diagnosis: `popover-anchor-stale-position` moves the expandable details after the filter trigger/popover area, so expanding details no longer moves the active anchor.
 - Drill fixed after user diagnosis: `dialog-scroll-lock-leak` stores the previous `body.style.overflow` and restores it from the effect cleanup when the modal closes.
 - Drill prepare corrected after user feedback: `dialog-scroll-lock-leak` now includes an explicit long-page sentinel, and the focused spec first proves the page can scroll before opening the modal.
-- Next: continue Phase C with another overlay composition drill.
 - Start `notes/angular-vs-react-ui.md` entries as overlay behavior differences become concrete.
+
+## Handoff
+
+- Phase C covered the overlay primitives needed for Phase D composite fields: modal and non-modal overlays, focus return, Escape scoping, outside-click handling, z-index order, overflow clipping, tooltip lifecycle, anchor stability, and scroll lock cleanup.
+- Deferred from the original Phase C breadth: ContextMenu, Tabs, Accordion, and Collapsible. These can still be added later if a Phase D/E scenario needs them, but they are not blocking composite form fields.
+- Next: Phase D starts with composite form fields built from the overlay behavior learned here.

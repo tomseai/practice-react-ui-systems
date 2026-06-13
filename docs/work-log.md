@@ -1,6 +1,6 @@
 # Work log - index
 
-**Current state (2026-06-07):** Phase 0 and Phase A complete. Phase B is effectively complete for simple forms: react-hook-form + Zod, `components/ui` form primitives (input/textarea/label/checkbox/radio-group/switch/toggle/toggle-group), MSW save scenarios, editable console form, overlay-free forms gallery, and the simple-form bug drills are all landed and cataloged. Phase C now includes Radix-backed `Dialog`, `Popover`, `DropdownMenu`, `AlertDialog`, `Tooltip`, `HoverCard`, and `Sheet` wrappers with gallery stories covering keyboard open/close, focus return, roving focus, least-destructive initial focus, tooltip focus/hover behavior, hover card keyboard preview, sheet focus return, mobile drawer scrolling, and axe scanning. The **dialog focus return**, **nested popover Escape**, **dialog initial focus**, **controlled dialog trigger**, **dialog custom trigger ref**, **dropdown menu action keyboard**, **dropdown alert dialog focus**, and **tooltip icon button name** drills were diagnosed by the user, fixed, and recorded in the catalog. The **sheet mobile scroll** drill was split from an accidental combined commit into proper prepare/fix commits, fixed, and recorded. The **hovercard keyboard access** drill was fixed after concrete user direction to pair mouse hover handlers with focus/blur handlers, and is now recorded in the catalog. The **dropdown clipped overflow** drill was diagnosed by the user, fixed by moving menu content outside the clipped row, and recorded in the catalog. The **stale tooltip after action** drill was diagnosed by the user, fixed by clearing controlled tooltip state before replacing the trigger, and recorded in the catalog. The **outside-click nested overlay** drill was diagnosed by the user, fixed by treating the portaled popover as part of the internal overlay tree, and recorded in the catalog. The **overlay z-index order** drill was diagnosed by the user, fixed by lowering the background tooltip below the modal layer, and recorded in the catalog. The **popover anchor stale position** drill was diagnosed by the user, fixed by moving expandable details below the active trigger area, and recorded in the catalog. The **tooltip pointer events** drill was fixed after concrete user direction by making the visible tooltip ignore pointer hit-testing, and is now recorded in the catalog. The **dialog scroll lock leak** drill was diagnosed by the user, fixed by restoring the previous body overflow from effect cleanup, and recorded in the catalog. Agent process guidance was tightened in `AGENTS.md` and `logs/learning-mode.md`. **Next:** continue Phase C with another overlay composition drill.
+**Current state (2026-06-13):** Phase 0 and Phase A complete. Phase B is effectively complete for simple forms and the simple-form bug drills are landed and cataloged. Phase C is closed for project flow: Radix-backed `Dialog`, `Popover`, `DropdownMenu`, `AlertDialog`, `Tooltip`, `HoverCard`, and `Sheet` wrappers plus overlay bug drills now cover focus return, nested Escape, initial focus, custom triggers, menu roving focus, dropdown-to-dialog focus return, tooltip naming/lifecycle/pointer behavior, mobile sheet scroll, dropdown clipping, outside-click with portaled children, z-index order, popover anchor stability, and scroll lock cleanup. Phase D is now in progress for composite form fields built from those overlay primitives. **Next:** prepare the first Phase D drill, `combobox-keyboard-flow`.
 
 Each entry points to a detail file under `logs/`. Index stays lightweight.
 
@@ -23,7 +23,11 @@ After each commit, update the **Current state** line above + the relevant index 
 
 ## Phase C - Overlay Primitives
 
-- [overlay-primitives](logs/phase-c-overlay-primitives.md) - **in progress** - 2026-06-01
+- [overlay-primitives](logs/phase-c-overlay-primitives.md) - **done** - 2026-06-01
+
+## Phase D - Composite Form Fields
+
+- [composite-form-fields](logs/phase-d-composite-form-fields.md) - **in progress** - 2026-06-13
 
 ## Project Process
 
