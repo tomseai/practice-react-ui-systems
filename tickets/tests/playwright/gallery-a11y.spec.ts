@@ -7,6 +7,7 @@ test("gallery routes have no serious or critical axe findings", async ({
   for (const path of [
     "/gallery",
     "/gallery/forms",
+    "/gallery/composites",
     "/gallery/dialogs",
     "/gallery/popovers",
     "/gallery/dropdown-menus",

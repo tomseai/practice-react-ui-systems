@@ -48,6 +48,15 @@ test("forms gallery exposes interactive choice primitives", async ({ page }) => 
   await expect(italic).toHaveAttribute("aria-pressed", "true")
 })
 
+test("composite fields gallery starts the Phase D surface", async ({ page }) => {
+  await page.goto("/gallery/composites")
+
+  await expect(
+    page.getByRole("heading", { name: "Composite fields" })
+  ).toBeVisible()
+  await expect(page.getByText("Phase D starts")).toBeVisible()
+})
+
 test("dialog gallery supports keyboard open close and focus return", async ({
   page,
 }) => {

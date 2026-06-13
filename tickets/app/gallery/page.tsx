@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Boxes,
   Bug,
+  ChevronsUpDown,
   FlaskConical,
   MousePointerClick,
   PanelRightOpen,
@@ -79,6 +80,13 @@ const sections = [
     title: "Sheets",
     description: "Side panels, mobile scroll, and focus restoration.",
     icon: PanelRightOpen,
+    status: "Started",
+  },
+  {
+    href: "/gallery/composites",
+    title: "Composite fields",
+    description: "Comboboxes, pickers, command palettes, and rich inputs.",
+    icon: ChevronsUpDown,
     status: "Started",
   },
 ]
@@ -221,6 +229,12 @@ const bugKatas = [
     title: "Dialog scroll lock leak",
     description: "A closed modal leaves the body scroll lock behind.",
     category: "Overlay",
+  },
+  {
+    href: "/gallery/bugs/combobox-keyboard-flow",
+    title: "Combobox keyboard flow",
+    description: "A searchable field ignores ArrowDown and Enter selection.",
+    category: "Composite",
   },
 ]
 

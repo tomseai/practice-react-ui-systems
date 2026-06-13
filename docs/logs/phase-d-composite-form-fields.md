@@ -11,6 +11,8 @@ Status: **in progress** - started 2026-06-13 on `main`.
 ## What landed
 
 - Phase D opened after Phase C overlay drills were closed and cataloged.
+- Added `/gallery/composites` as the Phase D component-story landing page.
+- Prepared `combobox-keyboard-flow` with a broken searchable assignee field and a focused Playwright spec expecting ArrowDown to activate the first option and Enter to select it.
 
 ## Verification focus
 
@@ -21,4 +23,4 @@ Status: **in progress** - started 2026-06-13 on `main`.
 
 ## Open / next
 
-- Prepare the first Phase D drill: `combobox-keyboard-flow`.
+- Await user diagnosis for `combobox-keyboard-flow` before any fix.
