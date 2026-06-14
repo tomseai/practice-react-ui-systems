@@ -16,3 +16,8 @@ Date: 2026-05-25
 
 Keep root docs and phase artifacts outside the app folder. `tickets/` should stay focused on app code and app-local config.
 
+## 2026-06-14 public visibility hygiene
+
+- Added `.claude/settings.local.json` to the root `.gitignore` so local Claude settings cannot be committed accidentally.
+- Verified GitHub Issues and Pull requests had no existing public-history content to review before making the repository public.
+- Verified the repository has no `.github` directory and GitHub Actions showed the workflow setup screen rather than prior workflow history.
